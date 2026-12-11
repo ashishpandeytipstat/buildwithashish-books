@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Gully Glide was made | Build with Ashish</title>
+<meta name="description" content="The full build notes for Gully Glide: how a build thread became a skill, how the skill became a four-park browser skate game, the stack, the numbers, and what the tests caught.">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Gully Glide was made">
+<meta property="og:description" content="A build thread became a skill. The skill became a four-park browser skate game in about one megabyte. Stack, numbers and what the tests caught.">
+<meta property="og:image" content="https://buildwithashish.co.in/gully-glide/media/og.jpg">
+<meta property="og:url" content="https://buildwithashish.co.in/gully-glide/how-it-was-made/"><link rel="canonical" href="https://buildwithashish.co.in/gully-glide/how-it-was-made/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Long-form build notes: one readable column, night background, orange accents, mono labels. */
+:root{--night:#0E0E11;--card:#17171C;--line:#2A2A31;--fg:#F4F1EC;--muted:#8F8C85;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--fg);font:400 17px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--orange)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}.brand span{color:var(--orange)}
+.top a.back{font-size:14px;color:var(--muted);text-decoration:none}
+.label{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.03;letter-spacing:-.025em;font-weight:900;margin:14px 0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:900;margin:56px 0 12px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;margin:28px 0 6px}
+p{margin:0 0 16px}
+.lede{font-size:20px;line-height:1.55;color:var(--muted)}
+ul,ol{padding-left:22px;margin:0 0 16px}li{margin:6px 0}
+code{font:400 .88em "JetBrains Mono",ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.q{font:400 15px/1.6 "JetBrains Mono",ui-monospace,monospace;border-left:2px solid var(--orange);padding:4px 0 4px 16px;margin:0 0 18px;color:var(--fg)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.num span{font-size:13.5px;color:var(--muted)}
+.tw{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card)}
+tr:last-child td{border-bottom:0}
+figure{margin:24px 0}figure img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--muted)}.note b{color:var(--fg)}
+.cta{display:inline-block;background:var(--orange);color:#1f0e03;font-weight:700;padding:15px 22px;border-radius:12px;text-decoration:none;margin:8px 10px 0 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}footer a{color:var(--muted)}
+</style>
+<div class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/media/symbol.svg" alt="">Build with <span>Ashish</span></a><a class="back" href="../">← Gully Glide</a></div>
+<main>
+<div class="label">Build notes · 12 December 2026</div>
+<h1>How Gully Glide was made</h1>
+<p class="lede">A public build thread became a reusable skill. The skill became a four-park skate game that runs in a browser tab and weighs about one megabyte. This is the whole method, with the numbers and the parts that are not done.</p>
+
+<div class="nums">
+  <div class="num"><b>3</b><span>prompts from idea to game</span></div>
+  <div class="num"><b>4</b><span>parks, 24 goals</span></div>
+  <div class="num"><b>~1 MB</b><span>one HTML file, everything included</span></div>
+  <div class="num"><b>1,900</b><span>lines of source</span></div>
+  <div class="num"><b>0</b><span>image, model or audio files</span></div>
+</div>
+
+<h2>1. The spark</h2>
+<p>On 2 December 2026 Daniel Beauchamp posted <a href="https://x.com/pushmatrix/status/2128134410180448618">a thread</a> on how Shopify built the skate game inside its Black Friday live globe. It runs in the browser, supports phones and stays under 20 MB. A team spent three months on it and made every 3D asset by hand. The thread, and the <a href="https://shopify.engineering/bfcm-skate-game">Shopify Engineering write-up</a>, list the techniques: three.js with the WebGPU renderer, one shared material with procedural patterns, a toon look with ink outlines, trajectory prediction so two buttons feel like a full skate game, and constant benchmarking on real phones.</p>
+<p>They published the ideas, not the code. So the question for this episode was whether the ideas alone are enough to learn from.</p>
+
+<h2>2. Prompt one: turn the thread into a skill</h2>
+<p class="q">Create a skill to learn how to make this game.</p>
+<p>A skill is a written procedure an AI agent loads before doing a kind of work. Claude read the whole thread and the write-up and produced one with three parts:</p>
+<ul>
+  <li><b>What Shopify said they did</b>, each line marked as theirs.</li>
+  <li><b>A way for one person to get there</b>, marked as untested design: a build order with a gate after each stage, budgets for download size, frame rate and draw calls, and a ladder for shadows that starts simple.</li>
+  <li><b>Ground rules.</b> Feel first: a grey-box park that is fun beats a pretty one that is not. And make an original game: borrow techniques, never the park, characters, music or name.</li>
+</ul>
+
+<h2>3. Prompt two: apply the skill</h2>
+<p class="q">Apply it and build a full game with multiple levels.</p>
+<p>The build followed the skill's order.</p>
+<h3>Feel</h3>
+<p>The skater is a point that follows the ground with ray casts, 120 times a second. Pushing comes in bursts, turning slows down with speed, and holding jump crouches before the pop. Two details mattered more than expected. Gravity along the ground is weaker than gravity in the air, otherwise a full push cannot clear a quarter pipe. And leaving a vertical lip needs special handling so the skater goes straight up and comes back into the ramp instead of drifting onto the deck.</p>
+<h3>Flow</h3>
+<p>This is the idea from the thread that makes the game. When you jump, the game steps your arc forward, looks for a rail it could meet, and nudges your speed by a small amount if that lands you on it. The dotted arc you see while crouching comes from the same calculation and turns green when a rail is found. Flips and grabs are chosen from the predicted airtime, so they always finish before you land.</p>
+<h3>Look</h3>
+<p>Each park is one mesh drawn with one material. Checkerboards, wood, brick, tiles, lit windows and neon are all computed in the shader from three numbers stored on every triangle, so there are no texture files. Toon shading uses three light bands. A post pass draws ink lines from depth and surface direction, with a wobble that re-seeds a few times a second and fades with distance.</p>
+<h3>Parks</h3>
+<p>The parks are written as code: boxes, ramps, quarter pipes, rails and a swept road, placed by a small builder. Ghat Descent is a curve through 21 points with a road cross-section every 2.2 metres.</p>
+<figure><img src="../media/park3.jpg" alt="Ghat Descent: a mountain road generated from a curve, with a guard rail that can be ground" loading="lazy"><figcaption>Ghat Descent. The road, the rock wall and the guard rail are generated from one curve.</figcaption></figure>
+<h3>Game layer</h3>
+<p>Timed runs and free skate, six goals per park, stars that unlock parks and outfits, saved progress, and controls for keyboard, gamepad and touch. Music and sound effects are synthesised in the browser, with a different tune per park.</p>
+
+<h2>4. Their stack and this one</h2>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Shopify's game</th><th>Gully Glide</th></tr></thead>
+<tbody>
+<tr><td>Renderer</td><td>three.js, WebGPU, inside a React app</td><td>three.js, WebGPU with automatic WebGL 2 fallback, no React</td></tr>
+<tr><td>Physics</td><td>Rapier, capsule collider</td><td>Ray casts against a collision mesh, no physics engine</td></tr>
+<tr><td>Assets</td><td>Hand-made by artists, 300+ level versions</td><td>All generated by code</td></tr>
+<tr><td>Materials</td><td>One uber shader, procedural patterns, hardly any textures</td><td>Same idea, zero textures</td></tr>
+<tr><td>Shadows</td><td>Virtual shadow maps written for the game</td><td>One hard shadow map that follows the skater</td></tr>
+<tr><td>Skater</td><td>Animated character merged into one skinned mesh</td><td>Rigid parts posed by leg and arm IK</td></tr>
+<tr><td>Multiplayer</td><td>Rooms over WebTransport</td><td>None</td></tr>
+<tr><td>Download</td><td>Under 20 MB</td><td>About 1 MB</td></tr>
+</tbody></table></div>
+<p>The right-hand column is smaller on purpose. The skill says to climb only as far as a solo build needs, and to leave virtual shadow maps and multiplayer as later projects.</p>
+
+<h2>5. What the tests caught</h2>
+<p>Movement and scoring are kept separate from drawing, so a bot can skate a park thousands of steps a second with no screen. Random-input bots ran every park for several simulated minutes before the first frame was rendered. They found:</p>
+<ul>
+  <li><b>A jump that fell through the floor.</b> The first ray after take-off hit the ground the skater was standing on and read it as a ceiling.</li>
+  <li><b>Quarter-pipe airs that always landed on the deck</b>, because the last facet of the curve is not quite vertical.</li>
+  <li><b>Gaps in the outer walls.</b> A 40 cm slit between two buildings was enough to fall out of the world.</li>
+  <li><b>A scoring exploit.</b> A bot that only hopped on flat ground reached 38,000-point combos. Rails and ramps now raise the multiplier four times faster than flat hops.</li>
+</ul>
+<p>Rendering was then checked in a headless browser on both the WebGL and the WebGPU path. A frame in play costs 46 to 57 draw calls.</p>
+<div class="note"><b>What has not been tested:</b> a wide range of real phones, and many hours of human play. The tuning values are a starting point. That is the next step, and the game has a built-in 12-second benchmark in Settings for it.</div>
+
+<h2>6. Prompt three: make the episode</h2>
+<p class="q">Create a Build with Ashish episode and post it.</p>
+<ul>
+  <li><b>Footage.</b> A small autopilot steers toward rails, charges jumps until the landing assist finds one, and pops off the end of each grind. The game was stepped one frame at a time and each frame saved, so the video is exact even though it was rendered without a graphics card.</li>
+  <li><b>Voice.</b> The narration is my own voice, cloned with ElevenLabs.</li>
+  <li><b>Music.</b> The game's own sequencer, rendered straight to a sound file.</li>
+</ul>
+
+<h2>7. What is not done</h2>
+<ul>
+  <li>A single skinned character with real animation clips.</li>
+  <li>Multiplayer rooms.</li>
+  <li>Better shadows on large parks.</li>
+  <li>Wind in clothes and swaying ropes.</li>
+  <li>Tuning from real players. If something feels off, <a href="https://www.instagram.com/buildwithashish.ai/">tell me</a>.</li>
+</ul>
+
+<h2>8. Try the method yourself</h2>
+<ol>
+  <li>Find a build thread or engineering write-up for something you admire.</li>
+  <li>Ask your AI agent to turn it into a skill, and to mark what the authors said apart from what it is guessing.</li>
+  <li>Apply the skill to something original, with a test at every stage.</li>
+  <li>After the build, feed what you learned back into the skill.</li>
+</ol>
+<p>Step four is why this compounds. The skill used here now carries the controller values, the scoring rules and the test harness from this build, so the next game starts further along.</p>
+<p><a class="cta" href="../play/">Play Gully Glide →</a></p>
+
+<h2>Credits</h2>
+<p>Inspired by <a href="https://x.com/pushmatrix/status/2128134410180448618">Daniel Beauchamp's thread</a> and the Shopify team's <a href="https://bfcm.shopify.com">BFCM 2026 skate game</a>. Built with Claude, <a href="https://threejs.org">three.js</a> and <a href="https://github.com/gkjohnson/three-mesh-bvh">three-mesh-bvh</a>. Voice by ElevenLabs. Gully Glide shares no code, art or audio with Shopify's game.</p>
+</main>
+<footer><span>© 2026 Ashish</span><a href="/">Home</a><a href="../">Gully Glide</a><a href="https://www.instagram.com/buildwithashish.ai/">Instagram</a></footer>
+</div>
+</body>
+</html>
