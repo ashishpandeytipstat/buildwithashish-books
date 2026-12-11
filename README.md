@@ -5,6 +5,7 @@ Static site for buildwithashish.co.in, served by GitHub Pages.
 - `/` home with both books
 - `/agent-at-your-desk/` The Agent at Your Desk (₹499)
 - `/still-mind-that-makes/` The Still Mind That Makes (₹399)
+- `/gully-glide/` Build with Ashish episode: Gully Glide. Episode page with the reel, `/gully-glide/play/` (the game, one self-contained HTML file built from a separate source project) and `/gully-glide/how-it-was-made/` (build notes). To add the Hindi reel, drop `media/reel_hi.mp4` and `media/poster_hi.jpg` and add an entry to `REELS` in `gully-glide/index.html`.
 - `/measured-build/` The Measured Build, Build Kit 01 (price not set yet; free Build Card PDF is public at `/measured-build/MeasuredBuild_FREE_BuildCard_v1.0.pdf`). The paid guide and cheat sheets are never committed here: buyers get them from the post-payment delivery folder.
 
 Checkout links are the `CHECKOUT_URL` constants in each product page (`PRICE_INR` too on the kit page).
