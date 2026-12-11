@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Dustline Rally was made | Build with Ashish</title>
+<meta name="description" content="The full build notes for Dustline Rally: the recipe, the handling numbers, the AI-made driver and textures, the new car, nitro and mountains, what the tests caught, what it cost and what is not done.">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Dustline Rally was made">
+<meta property="og:description" content="A recipe in a skill, a browser rally game from it, and an AI-made driver. Handling numbers, what the tests caught, what it cost and what is not done.">
+<meta property="og:image" content="https://buildwithashish.co.in/dustline-rally/media/og.jpg">
+<meta property="og:url" content="https://buildwithashish.co.in/dustline-rally/how-it-was-made/"><link rel="canonical" href="https://buildwithashish.co.in/dustline-rally/how-it-was-made/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Long-form build notes: one readable column, night background, orange accents, mono labels. */
+:root{--night:#0E0E11;--card:#17171C;--line:#2A2A31;--fg:#F4F1EC;--muted:#8F8C85;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--fg);font:400 17px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--orange)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}.brand span{color:var(--orange)}
+.top a.back{font-size:14px;color:var(--muted);text-decoration:none}
+.label{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.03;letter-spacing:-.025em;font-weight:900;margin:14px 0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:900;margin:56px 0 12px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;margin:28px 0 6px}
+p{margin:0 0 16px}
+.lede{font-size:20px;line-height:1.55;color:var(--muted)}
+ul,ol{padding-left:22px;margin:0 0 16px}li{margin:6px 0}
+code{font:400 .88em "JetBrains Mono",ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.q{font:400 15px/1.6 "JetBrains Mono",ui-monospace,monospace;border-left:2px solid var(--orange);padding:4px 0 4px 16px;margin:0 0 18px;color:var(--fg)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.num span{font-size:13.5px;color:var(--muted)}
+.tw{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card)}
+tr:last-child td{border-bottom:0}
+figure{margin:24px 0}figure img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--muted)}.note b{color:var(--fg)}
+.cta{display:inline-block;background:var(--orange);color:#1f0e03;font-weight:700;padding:15px 22px;border-radius:12px;text-decoration:none;margin:8px 10px 0 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}footer a{color:var(--muted)}
+</style>
+<div class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/media/symbol.svg" alt="">Build with <span>Ashish</span></a><a class="back" href="../">← Dustline Rally</a></div>
+<main>
+<div class="label">Build notes · 12 December 2026</div>
+<h1>How Dustline Rally was made</h1>
+<p class="lede">A rally recipe went into a reusable skill. The skill built a game that runs in a browser tab: one mountain stage, drifting, nitro and a co-driver. This is the whole method, with the numbers, the cost and the parts that are not done.</p>
+
+<div class="nums">
+  <div class="num"><b>2.65 km</b><span>one generated gravel stage</span></div>
+  <div class="num"><b>1:36</b><span>bot time, no hits, no resets</span></div>
+  <div class="num"><b>~1 MB</b><span>game page, plus a 1.8 MB driver file</span></div>
+  <div class="num"><b>~730</b><span>lines of source</span></div>
+  <div class="num"><b>98</b><span>Meshy credits for driver and textures</span></div>
+</div>
+
+<h2>1. Where it started</h2>
+<p>The session began with something else. I saw <a href="https://x.com/loouis___/status/2131336546087514294">a BMX game on a tiny planet by LOU</a>, reposted by the three.js account, and asked Claude to recreate the idea in three.js with original art. That worked, and the method that came out of it was saved into a skill: one height function shared by the picture and the physics, a bot that must ride the track clean, and screenshots checked after every change.</p>
+<p>Then I asked for a different game.</p>
+
+<h2>2. Prompt one: write the recipe into the skill</h2>
+<p class="q">Update the skill to create the coolest dirt rally racing game with cars that's possible by you.</p>
+<p>Before any code, Claude wrote a rally section into the skill. Its main rule is an order of work:</p>
+<ol>
+  <li><b>Handling</b>, until sliding the car is fun on a flat plane.</li>
+  <li><b>The stage</b>, and a bot that can finish it.</li>
+  <li><b>Co-driver, timing and ghost.</b></li>
+  <li><b>Dust, car model and scenery.</b></li>
+  <li><b>Sound.</b></li>
+</ol>
+<p>It also set numeric gates, such as 0 to 100 km/h in four to six seconds, and marked itself honestly as a design that no build had proven yet.</p>
+
+<h2>3. Prompt two: build it, with an AI-made driver</h2>
+<p class="q">Enhance the whole game by using this skill.</p>
+<p>The skill named here is a second one, distilled from the public posts of <a href="https://x.com/Atomic0111">Atomic (@Atomic0111)</a>, a Blender artist who shares fast AI-to-3D workflows. It supplied two things.</p>
+<h3>The driver</h3>
+<p>An image model drew the driver in a strict T-pose from the front and from directly above. Both pictures needed one correction each: the arms drooped in the first, and the top view grew an extra pair of boots. Meshy turned the two views into an 18,000-triangle textured model, rigged it and applied an idle and a victory clip. Packed, the driver is 1.3 MB.</p>
+<figure><img src="../media/driver.jpg" alt="Three images: the driver in a T-pose from the front, the same driver seen from directly above, and the finished textured 3D model" loading="lazy"><figcaption>Front view, top view, and the 3D model Meshy made from them. The closed helmet avoids the hardest part of AI characters, the face.</figcaption></figure>
+<h3>The ground</h3>
+<p>Four hand-painted textures: gravel, forest floor, rock and mud. The first attempt failed, because Meshy's image tool removes backgrounds and treated a flat texture as almost all background. Asking for "a square material sample tile on a white background" fixed it, and the first tile became the style reference for the other three.</p>
+<figure><img src="../media/textures.jpg" alt="Four tiling ground textures side by side: gravel, forest floor with leaves, grey rock and dark mud" loading="lazy"><figcaption>Gravel, forest floor, rock and mud, each shown tiled twice.</figcaption></figure>
+<h3>The game itself</h3>
+<p>Everything else is code. The stage is assembled from corner "words" (a grade from 1 to 6, hairpin, square, crest, jump, mud) and the same list becomes the co-driver's pacenotes. The car's physics runs 120 times a second on a two-axle tyre model with weight transfer. Engine, gravel and skid sounds are synthesised in the browser.</p>
+
+<h2>4. Prompt three: a better car, nitro, drifting, mountains</h2>
+<p class="q">Car is too simple. Need a cooler car that looks perfect, works perfectly and has nitro, better NFS type controls, and the environment needs more mountains.</p>
+<ul>
+  <li><b>Car.</b> The first car was a box. The new body is lofted from a side profile, so it has real wheel arches, a raked windscreen and a fastback, with windows and stripes painted onto the shell, plus a wing, splitter, light pod and six-spoke wheels.</li>
+  <li><b>Nitro.</b> Hold Shift for about half as much drive again. The tank refills slowly by itself and much faster while sliding or in the air.</li>
+  <li><b>Arcade drift.</b> The steering sets a target slide angle and the car is nudged toward it, so a slide is easy to hold and ends when you let go.</li>
+  <li><b>Mountains.</b> A low-poly range with rock faces and snow caps rises away from the route, and the stage's own hills got taller.</li>
+</ul>
+<figure><img src="../media/nitro.jpg" alt="The car on a straight with blue nitro flames and a mountain valley ahead" loading="lazy"><figcaption>Nitro on the long straight before the first crest.</figcaption></figure>
+
+<h2>5. The numbers, before and after</h2>
+<div class="tw"><table>
+<thead><tr><th>Check</th><th>First build</th><th>After prompt three</th></tr></thead>
+<tbody>
+<tr><td>Bot stage time, no hits or resets</td><td>1:46.2</td><td>1:36.0</td></tr>
+<tr><td>0 to 100 km/h on gravel</td><td>5.2 s</td><td>4.1 s</td></tr>
+<tr><td>100 to 0 km/h</td><td>52 m</td><td>42 m</td></tr>
+<tr><td>Top speed without nitro</td><td>173 km/h</td><td>202 km/h</td></tr>
+<tr><td>Held drift</td><td>21 degrees</td><td>34 degrees at 115 km/h</td></tr>
+</tbody></table></div>
+<p>Nitro makes no difference to the 0 to 100 time, because off the line the car is limited by grip, not power. It pays off at speed.</p>
+
+<h2>6. What the tests caught</h2>
+<p>The physics is separate from the drawing, so a bot can drive the whole stage in a few seconds with no screen. A trace of its speed, steering and slide angle every 0.4 seconds found each of these:</p>
+<ul>
+  <li><b>The car would not turn in.</b> The tyre curve peaked at 16 degrees of slip. Sharpening it fixed every corner.</li>
+  <li><b>Full throttle ploughed straight on.</b> Drive force was using up all the front grip.</li>
+  <li><b>Braking spun the car.</b> Weight moved forward, the rear locked and came round.</li>
+  <li><b>Corners were banked the wrong way</b>, tipping the car off the outside. One minus sign.</li>
+  <li><b>The first scene was far too dark</b>, and the dust was a white cloud over the car. Both were caught from screenshots.</li>
+</ul>
+<div class="note"><b>What has not been tested:</b> hours of human play, a range of phones, and gamepads. I have not tuned the feel by hand yet. That is the next step.</div>
+
+<h2>7. What it cost</h2>
+<ul>
+  <li><b>Driver:</b> 71 Meshy credits (four images, the model, the rig and two clips).</li>
+  <li><b>Textures:</b> 16 credits for the four that worked.</li>
+  <li><b>Redone:</b> 11 credits on a first texture and a first top view that had to be made again.</li>
+</ul>
+<p>The game code, the car, the stage, the mountains and the sound cost no credits.</p>
+
+<h2>8. What is not done</h2>
+<ul>
+  <li>More stages: desert, snow, night and rain.</li>
+  <li>A championship with service stops between stages.</li>
+  <li>Replay cameras for a shareable clip.</li>
+  <li>Tyre tracks that stay on the road, and mud building up on the car.</li>
+  <li>A car body made as a real 3D model. This one is code, and looks it up close.</li>
+  <li>Finger bones on the driver. The gloves came out as mittens.</li>
+</ul>
+
+<h2>9. Try the method yourself</h2>
+<ol>
+  <li>Write the recipe before the code, as an order of work with a test after each step.</li>
+  <li>Keep the physics apart from the drawing, and make a bot play it.</li>
+  <li>Use AI generation for the parts code is bad at, such as characters and painted textures.</li>
+  <li>After the build, write what you measured back into the recipe.</li>
+</ol>
+<p>Step four is why this compounds. The rally skill now carries the tyre numbers, the bot settings and the list of first-round mistakes from this build, so the next stage starts further along.</p>
+<p><a class="cta" href="../play/">Play Dustline Rally →</a></p>
+
+<h2>Credits</h2>
+<p>Built with Claude and <a href="https://threejs.org">three.js</a>. Driver and textures generated with <a href="https://www.meshy.ai">Meshy</a>. The AI-3D workflow follows the public posts of <a href="https://x.com/Atomic0111">Atomic (@Atomic0111)</a>. The session began from <a href="https://x.com/loouis___/status/2131336546087514294">LOU's tiny-planet BMX game</a>. Dustline Rally uses no real car makes, liveries, stages or events.</p>
+</main>
+<footer><span>© 2026 Ashish</span><a href="/">Home</a><a href="../">Dustline Rally</a><a href="https://www.instagram.com/buildwithashish.ai/">Instagram</a></footer>
+</div>
+</body>
+</html>
