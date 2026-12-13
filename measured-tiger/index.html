@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Measured Tiger: an AAA creature pipeline, step by step | Build with Ashish</title>
+<meta name="description" content="How we took a game-ready Bengal tiger to a hero creature in one working day: layered animation, measured paw contact, eyes, stripes, fur and engine export. Every claim is a number.">
+<meta property="og:title" content="The Measured Tiger: an AAA creature pipeline">
+<meta property="og:description" content="Layered animation, measured paw contact, eyes, stripes and fur, with every claim backed by a number.">
+<meta property="og:url" content="https://buildwithashish.co.in/measured-tiger/"><link rel="canonical" href="https://buildwithashish.co.in/measured-tiger/">
+<meta name="theme-color" content="#0E0E11"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://buildwithashish.co.in/measured-tiger/media/compare_1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0E0E11; --surface-1:#17171C; --surface-2:#1d1d23; --line:#2A2A31;
+  --text-primary:#F4F1EC; --text-secondary:#8A877F; --accent:#FF8A3D;
+  --series-1:#338ced;  /* after (V2) */
+  --series-2:#e76624;  /* before (baseline) */
+  --good:#0aac23; --bad:#eb6263;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:500 17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,14,17,.92);backdrop-filter:blur(8px);z-index:20}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-weight:900;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+nav.toc a{color:var(--text-secondary);text-decoration:none;font-size:14px;margin-left:18px}
+nav.toc a:hover{color:var(--text-primary)}
+@media (max-width:860px){nav.toc{display:none}}
+.hero{position:relative;padding:72px 0 40px}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(34px,5.4vw,62px);line-height:1.05;margin:14px 0 18px;letter-spacing:-.02em;font-weight:900}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:20px;margin:28px 0 8px}
+.lede{font-size:20px;color:#d6d2cc;max-width:760px}
+.muted{color:var(--text-secondary)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-no{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.12em}
+.heroimg{margin-top:34px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cap{font-size:14px;color:var(--text-secondary);margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:34px}
+.tile{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+.tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tile span{font-size:13px;color:var(--text-secondary)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:22px}
+.rules li{margin:6px 0}
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:22px}
+@media (max-width:860px){.gates{grid-template-columns:repeat(2,1fr)}}
+.gate{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:150px}
+.gate i{font-style:normal;color:var(--accent);font-weight:700;font-size:13px}
+.gate b{display:block;margin:4px 0 6px;font-size:15px;line-height:1.25}
+.gate small{color:var(--text-secondary);font-size:12.5px;line-height:1.45;display:block}
+/* layers diagram */
+.layers{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.layer{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;background:var(--surface-1);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px}
+.layer code{font:700 14px/1.6 ui-monospace,Consolas,monospace;color:var(--accent)}
+.layer p{margin:0;font-size:15px}
+.layer p b{color:var(--text-primary)}
+/* charts */
+.chart{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:18px 18px 10px;margin-top:22px;position:relative}
+.chart h4{margin:0 0 2px;font-size:16px}
+.chart .sub{font-size:13px;color:var(--text-secondary);margin-bottom:6px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--text-secondary);margin:6px 0 2px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+svg text{fill:var(--text-secondary);font:12px system-ui,sans-serif}
+svg .ink{fill:var(--text-primary)}
+svg .grid{stroke:#2c2a27;stroke-width:1}
+svg .axis{stroke:#4a4640;stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:#0b0b0b;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.4;color:var(--text-primary);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
+details.tbl{margin:6px 0 8px;font-size:13px;color:var(--text-secondary)}
+details.tbl table{border-collapse:collapse;margin-top:8px;width:100%}
+details.tbl td,details.tbl th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums}
+details.tbl td:first-child,details.tbl th:first-child{text-align:left}
+/* compare slider */
+.cmp{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:none;cursor:ew-resize;aspect-ratio:16/9;background:#000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 50%)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.cmp .bar::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px}
+.cmp .lab{position:absolute;top:10px;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(0,0,0,.65)}
+.cmp .lab.l{left:10px;color:#f3a37a}.cmp .lab.r{right:10px;color:#8cc2f7}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.pass{background:rgba(10,172,35,.16);color:#5fd170}.fail{background:rgba(235,98,99,.16);color:#f09191}
+table.qa{width:100%;min-width:620px;border-collapse:collapse;font-size:15px;margin-top:16px}
+table.qa th,table.qa td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+table.qa th{color:var(--text-secondary);font-weight:600;font-size:13px}
+table.qa td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.beats{position:relative}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0;color:#d6d2cc}
+footer{border-top:1px solid var(--line);padding:40px 0 70px;color:var(--text-secondary);font-size:14px}
+.vid{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/" class="brand" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><img src="/media/symbol.svg" alt="" width="30" height="30"><b style="font-weight:inherit">Build with <span>Ashish</span></b></a>
+  <nav class="toc">
+    <a href="#method">Method</a><a href="#animation">Animation</a><a href="#contact">Contact</a><a href="#look">Look</a><a href="#engine">Engine</a><a href="#qa">QA</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="kicker">Build with Ashish · Field notes · December 2026</div>
+  <h1>The Measured Tiger</h1>
+  <p class="lede">How we took a game-ready Bengal tiger to a hero creature in one working day, for an unannounced tiger game. The work covered layered animation, paw contact measured on the skin, eyes, stripes and fur, and export to the engine. Every claim in this document is a number from a logged run.</p>
+  <div class="heroimg"><img src="media/compare_1.jpg" alt="The tiger before (left) and after (right) the improvement pass, rendered with the same camera, frame and lights" loading="eager"></div>
+  <p class="cap">The same frame, camera, lights and sample count: the working baseline on the left, the improved pass on the right.</p>
+
+  <div class="tiles">
+    <div class="tile"><b>463,708</b><span>coat strands, each bound to the skin</span></div>
+    <div class="tile"><b>66,244</b><span>coarse guard hairs with dark tips</span></div>
+    <div class="tile"><b>1,294</b><span>pad vertices measured on every frame</span></div>
+    <div class="tile"><b>−16 → −2 mm</b><span>worst paw sink into the ground</span></div>
+    <div class="tile"><b>65 → 20 mm</b><span>worst front-paw slide in one step</span></div>
+    <div class="tile"><b>18</b><span>animation clips exported to the engine</span></div>
+  </div>
+</div>
+
+<section id="method"><div class="wrap">
+  <div class="sec-no">01 · THE METHOD</div>
+  <h2>AAA is a sequence of gates, not a look</h2>
+  <p class="lede">Big studios don't reach quality by polishing everything at once. They pass gates in order, and a gate passes only on evidence from someone or something other than the builder. A hero creature built ahead of its gate is a risk. It is still worth building, but only when every result is measured and can be rebuilt.</p>
+  <div class="gates" role="list">
+    <div class="gate" role="listitem"><i>GATE 0</i><b>Feeling and pillars</b><small>One line for the feeling and three pillars. A stranger reads them and describes the game back correctly.</small></div>
+    <div class="gate" role="listitem"><i>GATE 1</i><b>Grey-box core loop</b><small>Thirty seconds of play with capsules and sound, and no art. Is it already tense?</small></div>
+    <div class="gate" role="listitem"><i>GATE 2</i><b>Tech spike</b><small>Target resolution, frame rate and hardware, measured rather than hoped for.</small></div>
+    <div class="gate" role="listitem"><i>GATE 3</i><b>Look target</b><small>Hero assets judged in the engine, side by side with shipped-game references.</small></div>
+    <div class="gate" role="listitem"><i>GATE 4</i><b>Vertical slice</b><small>One level at final quality, from start to end.</small></div>
+    <div class="gate" role="listitem"><i>GATE 5</i><b>Content pipelines</b><small>Scripts that make the 100th asset as good as the first.</small></div>
+    <div class="gate" role="listitem"><i>GATE 6</i><b>Systems depth</b><small>AI, ecology, weather and sound reacting to each other.</small></div>
+    <div class="gate" role="listitem"><i>GATE 7</i><b>Finish</b><small>Performance, bugs, accessibility and a playtest by real people.</small></div>
+  </div>
+  <p class="cap">This tiger is gate 3 and gate 5 work: a hero asset and the pipeline that produces it.</p>
+
+  <div class="grid2" style="margin-top:34px">
+    <div class="card">
+      <h3 style="margin-top:0">Ground rules we never break</h3>
+      <ul class="rules">
+        <li><b>Never touch the source.</b> Every run starts from a fresh load of the original file in the background, and saves only under a new name.</li>
+        <li><b>Everything is a script.</b> The whole improved tiger rebuilds from the source in about 4 minutes on one AMD RX 9070.</li>
+        <li><b>Every claim is a number</b>, and the log of the run that produced it is kept next to the output.</li>
+        <li><b>Before/after comparisons are matched</b>: the same frame, camera, lights and samples, or they don't count.</li>
+        <li><b>Rights are recorded</b> for every input before anything ships.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">The two-person studio</h3>
+      <p>Two AI agents worked in parallel, with Ashish directing. One owned the body sculpt, fur groom, forest set and film. The other owned the rig animation, then took the lead on an independent improved version.</p>
+      <p class="muted" style="margin-bottom:0">Each agent copied only the scripts it needed into its own folder and never wrote to the other's workspace. That keeps every result reproducible and every disagreement visible.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="animation"><div class="wrap">
+  <div class="sec-no">02 · ANIMATION</div>
+  <h2>A performance built in layers</h2>
+  <p class="lede">The starting point was a clean 24-frame walk cycle. Looped as it is, a cycle reads as a machine. We kept its mechanics and replaced its repetition with performance choices, one layer at a time. Each layer reads the one below and never edits it.</p>
+  <div class="layers">
+    <div class="layer"><code>L0</code><p><b>Locomotion foundation.</b> The cycle is resampled through one shared phase, so the root and all four legs run on the same clock. Cadence varies with a time warp, and the clip still holds a whole number of cycles. Quaternions are made sign-continuous and splined, and single-frame snaps are removed.</p></div>
+    <div class="layer"><code>L1</code><p><b>Contact.</b> A rolling-contact solve on the skin of the paw pads (section 03).</p></div>
+    <div class="layer"><code>L2</code><p><b>Body mechanics.</b> Weight shifts toward the planted legs, the head counter-bobs against the front footfalls, and the breathing rhythm follows effort.</p></div>
+    <div class="layer"><code>L3</code><p><b>Attention.</b> A sound arrives from camera-left. The ears react first, then the eyes, then the head, then the body, each stage 2–4 frames after the last. The look-at tracks the sound in world space and is clamped to the anatomy; the eyes take up the rest.</p></div>
+    <div class="layer"><code>L4</code><p><b>Secondary motion.</b> A travelling wave runs down the tail, the ears flick, and the blinks are placed on story beats, one of them inside the head turn.</p></div>
+    <div class="layer"><code>L5</code><p><b>Loop and handoff.</b> The last 12 frames ease back to frame 1, and the action is published as a new, editable, retained clip.</p></div>
+  </div>
+
+  <div class="chart" id="beats">
+    <h4>The 144-frame performance, beat by beat</h4>
+    <div class="sub">At 24 fps, 6 seconds and 6.64 m of real travel. The bars show when each part of the body is acting, and the white dots are blinks. Hover for frames.</div>
+    <div class="svgbox"></div>
+    <details class="tbl"><summary>Show as a table</summary><table id="beats-t"></table></details>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="sec-no">03 · CONTACT</div>
+  <h2>Measure the skin, not the bones</h2>
+  <p class="lede">A tiger is a heavy animal. If its paws sink or skate, the audience feels it before they can say why. The first lesson was that the bones lie. The knuckle joint said a paw slid 2 cm, but the pad skin under it slid 6 cm. So we measure 1,294 sole vertices on the deformed mesh, on every frame.</p>
+
+  <div class="callout"><b>The failure that taught us most:</b> our first fix pinned one point on the heel pad. The tiger's paw rolls onto its toes late in every step, so pinning the heel drove the claws <b>88 mm</b> through the floor. The fix is a <i>rolling</i> contact: on each frame, only the pad vertices actually touching the ground keep zero sideways velocity. The lowest one sits 2 mm down, for pad compression. A paw arriving or leaving is only ever lifted, never pushed down, because pushing it down makes it skid.</div>
+
+  <div class="grid2">
+    <div class="chart" id="sink">
+      <h4>Deepest a planted paw sinks</h4>
+      <div class="sub">Lowest sole vertex while planted, in mm. The green band is the target, −3 to 0.</div>
+      <div class="legend"><span style="--c:var(--series-2)">Baseline</span><span style="--c:var(--series-1)">Improved</span></div>
+      <div class="svgbox"></div>
+      <details class="tbl"><summary>Show as a table</summary><table id="sink-t"></table></details>
+    </div>
+    <div class="chart" id="slip">
+      <h4>How far each step slides</h4>
+      <div class="sub">Sideways drift of the pad during each stance, in mm. Each dot is one step.</div>
+      <div class="legend"><span style="--c:var(--series-2)">Baseline</span><span style="--c:var(--series-1)">Improved</span></div>
+      <div class="svgbox"></div>
+      <details class="tbl"><summary>Show as a table</summary><table id="slip-t"></table></details>
+    </div>
+  </div>
+
+  <h3>Drag to compare: the paw on the ground</h3>
+  <div class="cmp" data-cmp><img src="media/baseline_f030_paw.jpg" alt="Baseline paw at frame 30"><img class="after" src="media/v2_f030_paw.jpg" alt="Improved paw at frame 30"><div class="bar"></div><span class="lab l">Baseline</span><span class="lab r">Improved</span></div>
+  <p class="cap">Frame 30, at ground level. The correction is solved as an analytic two-bone fit (no twist, and the paw keeps its own rotation), then baked back into ordinary, editable keyframes.</p>
+
+  <div class="chart" id="cont">
+    <h4>Did the fix add any pops?</h4>
+    <div class="sub">Largest single-frame rotation of each leg bone, in degrees per frame. A fix that cures sliding by adding jerks is no fix.</div>
+    <div class="legend"><span style="--c:var(--series-2)">Baseline</span><span style="--c:var(--series-1)">Improved</span></div>
+    <div class="svgbox"></div>
+    <details class="tbl"><summary>Show as a table</summary><table id="cont-t"></table></details>
+  </div>
+  <p class="cap">No new spikes. The forearms got smoother. One acceleration got worse: the right shin, from 9.1 to 13.7 °/frame². It is logged as an open item.</p>
+</div></section>
+
+<section id="look"><div class="wrap">
+  <div class="sec-no">04 · LOOK</div>
+  <h2>Eyes, stripes, fur and an adult male's weight</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Eyes</h3>
+      <p>The source eye texture had human proportions: a small iris and a wide white ring. A tiger's iris fills the eye. We zoomed the iris to fill the opening, warmed the amber, added a wet coat layer with the cornea's refractive index (1.376) and a little iris subsurface, and opened the resting lids slightly. Blinks still close fully.</p>
+      <h3>Stripes</h3>
+      <p>Under half a million hairs, soft stripe edges turn to mush. A luminance smoothstep pushes the darkest parts of the texture (about 29% of it) to near-black ink, in both the skin and the hair colour, so the stripes stay crisp through the coat.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Fur</h3>
+      <p>463,708 native hair curves, each bound to the skin, so they deform with the rig. On top of that, about 32,000 cheek-ruff strands are 1.85× longer and swept back and down. 66,244 coarse guard hairs (every 7th strand) are 1.55× longer with dark glossy tips; they break up the silhouette the way a real coat does.</p>
+      <h3>Build</h3>
+      <p>The model had to read as a dominant heavy male. Weighted sculpt zones add neck girth and a dewlap, a shoulder hump, shoulder caps, radially thicker forearms, a belly pouch and a heavy haunch. The ears are 12% smaller, because large ears read as a cub.</p>
+    </div>
+  </div>
+
+  <h3>Drag to compare: face</h3>
+  <div class="cmp" data-cmp><img src="media/baseline_neutral_face.jpg" alt="Baseline face close-up"><img class="after" src="media/v2_neutral_face.jpg" alt="Improved face close-up"><div class="bar"></div><span class="lab l">Baseline</span><span class="lab r">Improved</span></div>
+  <h3>Drag to compare: front three-quarter, frame 68</h3>
+  <div class="cmp" data-cmp><img src="media/baseline_f068_body.jpg" alt="Baseline body at frame 68"><img class="after" src="media/v2_f068_body.jpg" alt="Improved body at frame 68"><div class="bar"></div><span class="lab l">Baseline</span><span class="lab r">Improved</span></div>
+  <p class="cap">Frame 68 is inside the listening beat: the head has turned toward the sound and the eyes are leading.</p>
+
+  <h3>The proof clip</h3>
+  <div class="vid"><video src="media/proof.mp4" poster="media/proof_poster.jpg" controls muted playsinline loop preload="none"></video></div>
+  <p class="cap">All 144 frames, path traced at 10 samples with denoising on one GPU. This is a proof render for checking motion, not a final.</p>
+  <img src="media/clip_contact_sheet.jpg" alt="Contact sheet of eight frames from the proof clip" style="margin-top:14px;border-radius:12px;border:1px solid var(--line)" loading="lazy">
+  <p class="cap">Frames 1, 30, 46, 60, 75, 100, 120 and 144. Read the row for the beat: walking, sound, ears, head turn, hold, return.</p>
+</div></section>
+
+<section id="engine"><div class="wrap">
+  <div class="sec-no">05 · INTO THE ENGINE</div>
+  <h2>From film asset to game asset</h2>
+  <p class="lede">Half a million hairs can't ship in a real-time game, so the film look is baked down. The ink stripes and coat grade go into the colour texture, and the iris correction goes into the eye texture. The groom is replaced by the model's game fur cards. The rig and all 18 clips export, each with its measured travel, so the game moves the tiger at exactly the speed its feet move.</p>
+  <div class="chart" id="speed">
+    <h4>Gait speeds, measured from the root bone</h4>
+    <div class="sub">Metres per second for each travelling clip. In-place clips (Idle, Roar, Hiss and turns) are 0.</div>
+    <div class="svgbox"></div>
+    <details class="tbl"><summary>Show as a table</summary><table id="speed-t"></table></details>
+  </div>
+  <div class="grid2" style="margin-top:28px">
+    <div class="card"><h3 style="margin-top:0">Behaviour drives animation</h3><p style="margin-bottom:0">States such as idle, walk, stalk, alert, charge and retreat each pick a clip family, a cadence range, head carriage, tail pose and ear set. Blends between gaits are phase-matched so the feet never double-step. Contact runs after the blend, never before it.</p></div>
+    <div class="card"><h3 style="margin-top:0">The jungle, by the same method</h3><p style="margin-bottom:0">The environment is built from rules, not placed by hand. A heightfield in real metres has slope and material maps. Vegetation is scattered by moisture, slope and light, kept off the trails, and every seed is logged. Plants bend away from passing actors. The same rendered, measured, rebuildable loop applies. <span class="muted">(In progress.)</span></p></div>
+  </div>
+</div></section>
+
+<section id="qa"><div class="wrap">
+  <div class="sec-no">06 · QA</div>
+  <h2>An honest scorecard</h2>
+  <p class="lede">The reviewer checks numbers, not impressions. Here are the contact targets for the improved tiger, with the failures included.</p>
+  <div style="overflow-x:auto"><table class="qa">
+    <thead><tr><th>Check</th><th>Target</th><th>Front left</th><th>Front right</th><th>Hind left</th><th>Hind right</th></tr></thead>
+    <tbody>
+      <tr><td>Deepest planted sink</td><td class="num">−3 to 0 mm</td><td class="num">−2.0 <span class="pill pass">PASS</span></td><td class="num">−2.0 <span class="pill pass">PASS</span></td><td class="num">−2.0 <span class="pill pass">PASS</span></td><td class="num">−2.0 <span class="pill pass">PASS</span></td></tr>
+      <tr><td>Median slide per step</td><td class="num">&lt; 15 mm</td><td class="num">10.6 <span class="pill pass">PASS</span></td><td class="num">16.1 <span class="pill fail">FAIL</span></td><td class="num">4.3 <span class="pill pass">PASS</span></td><td class="num">8.9 <span class="pill pass">PASS</span></td></tr>
+      <tr><td>Worst slide in any step</td><td class="num">&lt; 30 mm</td><td class="num">28.4 <span class="pill pass">PASS</span></td><td class="num">20.1 <span class="pill pass">PASS</span></td><td class="num">9.9 <span class="pill pass">PASS</span></td><td class="num">28.3 <span class="pill pass">PASS</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">The front right paw improved from 51–65 mm to 11–20 mm but still misses the median target. The two worst steps happen in the slowed listening beat, where the set of touching vertices changes as the paw rolls. A per-toe pass is next.</p>
+
+  <div class="grid2" style="margin-top:30px">
+    <div class="card">
+      <h3 style="margin-top:0">What's still open</h3>
+      <ul class="rules">
+        <li>A white crescent beside the iris at some angles, probably the eye light's highlight. The test is a smaller light before any re-texture.</li>
+        <li>The ruff and guard hairs are edits of 3-point curves, so there is no clumping or curl yet.</li>
+        <li>The body is still the source mesh's length, short for a big male. Fixing it properly means re-rigging.</li>
+        <li>One shin acceleration rose (9.1 → 13.7 °/frame²).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">The reusable checklist</h3>
+      <ul class="rules">
+        <li><b>Safety:</b> the source is unchanged, reruns are identical, and other clips are untouched.</li>
+        <li><b>Contact:</b> planted sink, slide per step and penetration, measured on the skin.</li>
+        <li><b>Continuity:</b> °/frame and °/frame² per bone against the foundation, checked at loop seams.</li>
+        <li><b>Acting:</b> reaction order, gaze against the sound's direction, longest freeze, and full blink closure.</li>
+        <li><b>Visual:</b> matched stills for every beat, ground-level paw close-ups, and a proof clip.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="/" style="color:inherit"><b>Build with Ashish</b></a> · Field notes on making games and films with AI agents, the way studios do.</p>
+  <p>Tools: Blender 5.3 (Cycles on an AMD RX 9070), Python and native hair curves. Everything was rendered and measured locally. The title of the game this tiger belongs to has not been announced yet.</p>
+</div></footer>
+
+<div class="tip" id="tip"></div>
+<script>
+const NS="http://www.w3.org/2000/svg", tip=document.getElementById('tip');
+const C1='var(--series-1)', C2='var(--series-2)';
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a={}){const t=el('text',Object.assign({x,y},a),p);t.textContent=s;return t}
+function hover(node,chart,html){
+  const show=e=>{if(tip.parentNode!==chart)chart.appendChild(tip);tip.innerHTML=html;tip.style.opacity=1;const r=chart.getBoundingClientRect(),pt=e.touches?e.touches[0]:e;
+    let x=pt.clientX-r.left+14,y=pt.clientY-r.top-10;tip.style.left='0px';tip.style.top='0px';
+    const w=tip.offsetWidth; if(x+w>r.width-6)x=pt.clientX-r.left-w-14; tip.style.left=x+'px';tip.style.top=y+'px';};
+  node.addEventListener('mousemove',show);node.addEventListener('touchstart',show,{passive:true});
+  node.addEventListener('mouseleave',()=>tip.style.opacity=0);
+}
+function svgIn(id,h){const c=document.getElementById(id),box=c.querySelector('.svgbox');box.innerHTML='';
+  const w=box.clientWidth||600; const s=el('svg',{viewBox:`0 0 ${w} ${h}`,width:'100%',height:h,role:'img'},box);
+  return {s,w,c};}
+function table(id,head,rows){document.getElementById(id).innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${v}</td>`).join('')+'</tr>').join('')}
+
+const PAWS=['Front left','Front right','Hind left','Hind right'];
+const SINK={before:[-10.7,-8.9,-9.8,-15.9],after:[-2.0,-2.0,-2.0,-2.0]};
+const SLIP={before:[[38.5,43.7,43.1,39.2,38.2,43.3],[51.4,64.6,63.3,62.5,58.6,60.4,1.2],[13.0,12.8,11.2,12.3,14.7,13.8],[4.3,11.9,25.6,28.5,20.3,18.6,20.9]],
+            after:[[10.7,3.6,28.4,12.3,10.4,3.9],[16.3,16.1,19.1,20.1,11.9,11.0,0.1],[5.0,2.7,9.9,6.6,3.6,3.0],[0.3,5.6,5.3,28.3,11.3,10.7,8.9]]};
+const BONES=[['Forearm L',20.08,19.56],['Upper arm L',13.85,6.76],['Hand L',33.2,22.91],['Forearm R',21.19,20.92],['Upper arm R',14.15,7.39],['Hand R',33.96,23.0],['Shin L',14.49,11.76],['Thigh L',15.93,7.02],['Foot L',16.63,12.11],['Shin R',16.48,9.13],['Thigh R',15.27,6.49],['Foot R',14.96,12.62]];
+// [name, baseline max step, baseline max accel]; improved max step below
+const BONES_AFTER={'Forearm L':14.88,'Upper arm L':13.85,'Hand L':32.17,'Forearm R':16.57,'Upper arm R':14.15,'Hand R':30.3,'Shin L':14.69,'Thigh L':16.03,'Foot L':16.48,'Shin R':13.71,'Thigh R':15.27,'Foot R':14.69};
+const SPEED=[['Stalk',0.272],['Walk (base cycle)',1.114],['Walk (144-frame performance)',1.115],['Trot',2.35],['Gallop',7.17]];
+const BEATS=[['Walk (whole clip)',1,144],['Ears turn to the sound',41,47],['Eyes lead',43,46],['Head turns',46,60],['Hold and track',60,92],['Return to forward',92,112],['Loop blend',132,144]];
+const BLINKS=[18,45,77,94,131];
+
+function drawBeats(){const {s,w,c}=svgIn('beats',BEATS.length*30+52);const L=Math.min(200,w*.36),R=w-12,x=f=>L+(f-1)/(143)*(R-L);
+  [1,24,48,72,96,120,144].forEach(f=>{el('line',{x1:x(f),x2:x(f),y1:8,y2:BEATS.length*30+14,class:'grid'},s);txt(s,x(f),BEATS.length*30+30,f,{'text-anchor':'middle'})});
+  txt(s,R,BEATS.length*30+46,'frame (24 fps)',{'text-anchor':'end'});
+  el('line',{x1:x(40),x2:x(40),y1:4,y2:BEATS.length*30+14,stroke:'var(--accent)','stroke-width':2,'stroke-dasharray':'4 3'},s);
+  txt(s,x(40)+5,12,'sound, frame 40',{class:'ink'});
+  BEATS.forEach((b,i)=>{const y=i*30+20;txt(s,L-10,y+12,b[0],{'text-anchor':'end',class:'ink'});
+    const r=el('rect',{x:x(b[1]),y,width:Math.max(4,x(b[2])-x(b[1])),height:16,rx:4,fill:i?C1:'#4a4640'},s);
+    hover(r,c,`<b>${b[0]}</b><br>frames ${b[1]}–${b[2]} (${((b[2]-b[1])/24).toFixed(2)} s)`);});
+  const y0=20;BLINKS.forEach(f=>{const d=el('circle',{cx:x(f),cy:y0+8,r:5,fill:'#efefef',stroke:'var(--surface-1)','stroke-width':2},s);hover(d,c,`<b>Blink</b> at frame ${f}`)});
+  table('beats-t',['Beat','Start frame','End frame'],BEATS.map(b=>[b[0],b[1],b[2]]).concat(BLINKS.map(f=>['Blink',f,f])));}
+
+function drawSink(){const {s,w,c}=svgIn('sink',250);const L=86,R=w-14,T=20,B=220,y=v=>T+(-v)/18*(B-T);
+  [0,-3,-6,-9,-12,-15,-18].forEach(v=>{el('line',{x1:L,x2:R,y1:y(v),y2:y(v),class:'grid'},s);txt(s,L-8,y(v)+4,v,{'text-anchor':'end'})});
+  el('rect',{x:L,y:y(0),width:R-L,height:y(-3)-y(0),fill:'rgba(10,172,35,.10)'},s);
+  el('line',{x1:L,x2:R,y1:y(0),y2:y(0),class:'axis'},s);
+  const g=(R-L)/4,bw=Math.min(26,g/3.2);
+  PAWS.forEach((p,i)=>{const cx=L+g*i+g/2;
+    [['before',C2,-bw-1],['after',C1,1]].forEach(([k,col,dx])=>{const v=SINK[k][i];
+      const r=el('rect',{x:cx+dx,y:y(0),width:bw,height:y(v)-y(0),rx:4,fill:col},s);
+      hover(r,c,`<b>${p}</b> · ${k==='before'?'Baseline':'Improved'}<br>${v.toFixed(1)} mm`);
+      txt(s,cx+dx+bw/2,y(v)+14,v.toFixed(1),{'text-anchor':'middle',class:'ink'});});
+    txt(s,cx,B+22,p,{'text-anchor':'middle'});});
+  table('sink-t',['Paw','Baseline (mm)','Improved (mm)'],PAWS.map((p,i)=>[p,SINK.before[i],SINK.after[i]]));}
+
+function drawSlip(){const {s,w,c}=svgIn('slip',250);const L=86,R=w-14,T=14,B=212,x=v=>L+v/70*(R-L);
+  [0,10,20,30,40,50,60,70].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:T,y2:B,class:'grid'},s);txt(s,x(v),B+16,v,{'text-anchor':'middle'})});
+  txt(s,R,B+32,'mm per step',{'text-anchor':'end'});
+  el('line',{x1:x(15),x2:x(15),y1:T,y2:B,stroke:'var(--good)','stroke-dasharray':'4 3','stroke-width':1.5},s);txt(s,x(15)+4,T+8,'15 mm median target',{fill:'#5fd170'});
+  const rh=(B-T-10)/4;
+  PAWS.forEach((p,i)=>{const yc=T+14+rh*i+rh/2;txt(s,L-8,yc+4,p,{'text-anchor':'end',class:'ink'});
+    [['before',C2,-7],['after',C1,7]].forEach(([k,col,dy])=>SLIP[k][i].forEach((v,j)=>{
+      const d=el('circle',{cx:x(v),cy:yc+dy,r:5,fill:col,stroke:'var(--surface-1)','stroke-width':2},s);
+      hover(d,c,`<b>${p}</b> · ${k==='before'?'Baseline':'Improved'}<br>step ${j+1}: ${v.toFixed(1)} mm`);}));});
+  table('slip-t',['Paw','Baseline steps (mm)','Improved steps (mm)'],PAWS.map((p,i)=>[p,SLIP.before[i].join(', '),SLIP.after[i].join(', ')]));}
+
+function drawCont(){const {s,w,c}=svgIn('cont',BONES.length*24+46);const L=100,R=w-16,x=v=>L+v/36*(R-L);
+  [0,6,12,18,24,30,36].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:6,y2:BONES.length*24+10,class:'grid'},s);txt(s,x(v),BONES.length*24+26,v,{'text-anchor':'middle'})});
+  txt(s,R,BONES.length*24+42,'degrees per frame',{'text-anchor':'end'});
+  BONES.forEach((b,i)=>{const y=i*24+18,a=BONES_AFTER[b[0]],bf=b[1];txt(s,L-8,y+4,b[0],{'text-anchor':'end',class:'ink'});
+    el('line',{x1:x(Math.min(a,bf)),x2:x(Math.max(a,bf)),y1:y,y2:y,stroke:'#5a554e','stroke-width':2},s);
+    const d1=el('circle',{cx:x(bf),cy:y,r:5,fill:C2,stroke:'var(--surface-1)','stroke-width':2},s);
+    const d2=el('circle',{cx:x(a),cy:y,r:5,fill:C1,stroke:'var(--surface-1)','stroke-width':2},s);
+    [d1,d2].forEach(d=>hover(d,c,`<b>${b[0]}</b><br>Baseline ${bf.toFixed(1)} °/frame<br>Improved ${a.toFixed(1)} °/frame`));});
+  table('cont-t',['Bone','Baseline max °/frame','Improved max °/frame'],BONES.map(b=>[b[0],b[1],BONES_AFTER[b[0]]]));}
+
+function drawSpeed(){const {s,w,c}=svgIn('speed',SPEED.length*34+40);const L=Math.min(230,w*.4),R=w-50,x=v=>L+v/8*(R-L);
+  [0,2,4,6,8].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:6,y2:SPEED.length*34+8,class:'grid'},s);txt(s,x(v),SPEED.length*34+24,v,{'text-anchor':'middle'})});
+  txt(s,R+40,SPEED.length*34+24,'m/s',{'text-anchor':'end'});
+  SPEED.forEach((d,i)=>{const y=i*34+12;txt(s,L-10,y+13,d[0],{'text-anchor':'end',class:'ink'});
+    const r=el('rect',{x:L,y,width:Math.max(4,x(d[1])-L),height:18,rx:4,fill:C1},s);
+    txt(s,x(d[1])+6,y+13,d[1].toFixed(2),{class:'ink'});
+    hover(r,c,`<b>${d[0]}</b><br>${d[1].toFixed(3)} m/s (${(d[1]*3.6).toFixed(1)} km/h)`);});
+  table('speed-t',['Clip','m/s'],SPEED.map(d=>[d[0],d[1]]));}
+
+function drawAll(){drawBeats();drawSink();drawSlip();drawCont();drawSpeed();}
+drawAll();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150)});
+
+// compare sliders
+document.querySelectorAll('[data-cmp]').forEach(box=>{const after=box.querySelector('.after'),bar=box.querySelector('.bar');
+  const set=p=>{p=Math.max(0,Math.min(100,p));after.style.clipPath=`inset(0 0 0 ${p}%)`;bar.style.left=p+'%'};
+  const mv=e=>{const r=box.getBoundingClientRect(),pt=e.touches?e.touches[0]:e;set((pt.clientX-r.left)/r.width*100)};
+  let down=false;box.addEventListener('pointerdown',e=>{down=true;mv(e);box.setPointerCapture(e.pointerId)});
+  box.addEventListener('pointermove',e=>{if(down)mv(e)});box.addEventListener('pointerup',()=>down=false);
+  box.tabIndex=0;box.setAttribute('role','slider');box.setAttribute('aria-label','Before and after comparison');
+  let pos=50;box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')pos-=5;else if(e.key==='ArrowRight')pos+=5;else return;set(pos);e.preventDefault()});});
+</script>
+</body>
+</html>
