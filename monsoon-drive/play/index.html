@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon Drive · play</title>
+<meta name="description" content="Race an electric pickup through a monsoon jungle against eight AI rivals and your friends, in the browser.">
+<meta name="data-base" content="./data/">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1412; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #eef4f2; user-select: none; }
+  canvas { display: block; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(#1b2a25, #0a100e); z-index: 20; }
+  #loading h1 { font-weight: 800; letter-spacing: .32em; font-size: clamp(28px, 6vw, 64px); margin: 0 0 6px; }
+  #loading p { color: #9fb5ae; margin: 4px 0 26px; }
+  #loadtrack { width: min(420px, 70vw); height: 6px; background: #24332e; border-radius: 3px; overflow: hidden; }
+  #loadbar { height: 100%; width: 0; background: linear-gradient(90deg, #5fe3ff, #b6ff5c); transition: width .2s; }
+  #loadmsg { margin-top: 12px; font-size: 13px; color: #9fb5ae; max-width: 70vw; text-align: center; }
+  #hud.hidden > * { display: none !important; }
+  #speedo { position: fixed; right: 28px; bottom: 26px; text-align: right; text-shadow: 0 2px 8px #000a; }
+  #speed { font-size: 64px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  #unit { font-size: 15px; color: #bcd; margin-left: 4px; }
+  #nitro { width: 220px; height: 9px; background: #0007; border-radius: 5px; margin-top: 8px; overflow: hidden; margin-left: auto; }
+  #nitro i { display: block; height: 100%; background: linear-gradient(90deg, #3aa8ff, #8ee8ff); }
+  #nitro.on i { background: linear-gradient(90deg, #ff6bd5, #fff); }
+  #minimap { position: fixed; left: 22px; bottom: 22px; width: 200px; height: 200px; border-radius: 50%; box-shadow: 0 0 0 3px #fff3, 0 6px 20px #0008; }
+  #info { position: fixed; left: 236px; bottom: 26px; font-size: 12px; color: #cfe0da; text-shadow: 0 1px 4px #000; }
+  #evhead { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); text-align: center; text-shadow: 0 2px 8px #000c; display: none; }
+  #evname { font-size: 13px; letter-spacing: .3em; color: #9fe8ff; }
+  #evline { font-size: 26px; font-weight: 700; white-space: pre; font-variant-numeric: tabular-nums; }
+  #board, #results { position: fixed; background: #0b1210cc; border-radius: 10px; padding: 10px 12px; font-size: 13px; backdrop-filter: blur(4px); display: none; }
+  #board { top: 16px; right: 16px; width: 300px; }
+  #results { top: 34%; left: 50%; transform: translateX(-50%); width: 360px; font-size: 15px; }
+  #results h2 { margin: 0 0 8px; letter-spacing: .3em; font-size: 14px; color: #ffd24d; text-align: center; }
+  #board div, #results div { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
+  #board div.me, #results div.me { color: #ffe680; font-weight: 700; }
+  #board b, #results b { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  #board span, #results span { margin-left: auto; color: #9fb5ae; font-variant-numeric: tabular-nums; }
+  #banner { position: fixed; top: 24%; width: 100%; text-align: center; font-size: clamp(20px, 3.4vw, 40px); font-weight: 800; letter-spacing: .08em; text-shadow: 0 3px 14px #000; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  #toast { position: fixed; bottom: 120px; width: 100%; text-align: center; font-size: 15px; text-shadow: 0 2px 6px #000; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  #tags .tag { position: fixed; left: 0; top: 0; font-size: 12px; font-weight: 600; padding: 2px 7px; background: #000a; border-radius: 4px; white-space: nowrap; pointer-events: none; display: flex; gap: 5px; align-items: center; }
+  #tags .tag i { width: 8px; height: 8px; border-radius: 2px; }
+  #menu { position: fixed; inset: 0; display: none; align-items: center; justify-content: flex-start; background: linear-gradient(90deg, #070c0bf2 0, #070c0bd0 46%, #070c0b30 100%); z-index: 10; }
+  #menubox { margin-left: 6vw; width: min(560px, 88vw); max-height: 92vh; overflow-y: auto; }
+  #menubox h1 { margin: 0; font-size: clamp(34px, 5vw, 58px); letter-spacing: .3em; font-weight: 800; }
+  #menubox h2 { margin: 2px 0 22px; font-weight: 400; color: #9fb5ae; font-size: 15px; }
+  .item { padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 17px; font-weight: 600; border-left: 3px solid transparent; }
+  .item small { display: block; font-weight: 400; font-size: 12.5px; color: #9fb5ae; margin-top: 2px; }
+  .item:hover, .item.sel { background: #ffffff12; border-left-color: #5fe3ff; }
+  #menubox footer { margin-top: 18px; font-size: 12px; color: #7f948d; line-height: 1.5; }
+  #menubox footer a { color: #9fe8ff; }
+</style>
+</head>
+<body>
+<div id="loading"><h1>MONSOON</h1><p>DRIVE · a jungle racer</p><div id="loadtrack"><div id="loadbar"></div></div><div id="loadmsg">Loading…</div></div>
+<div id="hud">
+  <div id="speedo"><span id="speed">0</span><span id="unit">km/h</span><div id="nitro"><i></i></div></div>
+  <canvas id="minimap" width="200" height="200"></canvas>
+  <div id="info"></div>
+  <div id="evhead"><div id="evname"></div><div id="evline"></div></div>
+  <div id="board"></div>
+  <div id="tags"></div>
+</div>
+<div id="results"></div>
+<div id="banner"></div>
+<div id="toast"></div>
+<div id="menu"><div id="menubox">
+  <h1>MONSOON</h1><h2>Drive · a monsoon jungle, eight rivals, and anyone you invite</h2>
+  <div id="menuitems"></div>
+  <footer>Esc opens this menu. A gamepad works too (triggers, A handbrake, B nitro, Y camera, right stick to look around).<br>
+  Online rooms connect browsers directly (peer to peer). A few strict office or mobile networks block that; if a friend never appears, try another network.<br>
+  Built by <a href="../../">Ashish</a> with Claude. All models, textures, sounds and music are original.</footer>
+</div></div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
