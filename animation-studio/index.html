@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animation Studio · Build With Ashish</title>
+<meta name="description" content="Direct a four-second exchange between two digital actors. Watch How a Face Comes Alive and try the timing controls in your browser.">
+<meta property="og:image" content="https://buildwithashish.co.in/animation-studio/card.jpg">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{color-scheme:dark;--paper:#f4eedf;--muted:#b8bdba;--gold:#fac38b;--sea:#8fd8c4;--rule:#364142;--night:#0e1518}
+*{box-sizing:border-box}body{margin:auto;max-width:1400px;padding:0 4vw;background:radial-gradient(ellipse at 10% 12%,#232e2f,transparent 48%),var(--night);font:16px/1.5 system-ui,sans-serif;color:var(--paper)}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid var(--rule)}a{color:inherit;text-decoration:none}header a:first-child{font:italic 25px Georgia}em,small,output,a:hover{color:var(--gold)}
+small,output,.tag{font:13px/1.5 Consolas,monospace;letter-spacing:.06em}h1,h2,h3{font:normal clamp(42px,5vw,78px)/1.07 Georgia,serif;margin:0 0 12px;letter-spacing:-.038em}h2{font-size:clamp(34px,4vw,57px)}h3{font-size:27px;letter-spacing:-.01em}p{color:var(--muted);margin:5px 0 15px;max-width:62ch}
+.intro{padding:38px 0 20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:36px}canvas,video{display:block;width:100%;background:#080d10}
+button,select{font:inherit;font-size:15px;border:1px solid #485557;background:#172124;padding:9px 14px;border-radius:5px;color:inherit;cursor:pointer}button:hover,select:hover{border-color:var(--gold)}button:disabled{opacity:.56;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold)}button.primary{color:#181b19;background:var(--gold);border-color:var(--gold);min-width:93px;font-weight:600}
+input{width:100%;accent-color:var(--gold);margin:8px 0;cursor:pointer}#timeline{margin:18px 0}.controls{display:flex;gap:7px;flex-wrap:wrap}.panel{border-top:1px solid var(--rule);padding-top:13px;margin-top:18px}.panel label{display:flex;justify-content:space-between;font-size:14px}.panel h3{color:var(--gold)}.lina h3,.lina output{color:var(--sea)}.lina input{accent-color:var(--sea)}.gauge{display:flex;gap:20px;padding:12px 0;font:13px/1.5 Consolas,monospace}.gauge div{flex:1}.gauge i{height:4px;display:block;background:#495456;margin:5px 0}.gauge b{height:100%;display:block;background:var(--gold)}.gauge div+div b{background:var(--sea)}
+#episode{border-top:1px solid var(--rule);padding:40px 0;margin-top:46px;display:grid;grid-template-columns:1.6fr 1fr;gap:36px}#status{font-size:14px;min-height:23px;margin-top:13px}footer{font-size:14px;border-top:1px solid var(--rule);color:var(--muted)}.jump{margin:6px 2px;padding:7px 11px}
+@media(max-width:940px){.layout,#episode{grid-template-columns:1fr;gap:18px}.intro{padding-top:24px}.panel{display:inline-block;vertical-align:top;width:48%;padding-right:8px}header a:first-child{font-size:20px}button,select{padding:8px 10px}#episode{margin-top:20px}header{font-size:14px}}
+</style></head>
+<body><header><a href="/">Build With <em>Ashish</em></a><a href="#episode">Watch the episode ↓</a></header>
+<main><div class="intro"><small>DIGITAL ACTORS &nbsp; / &nbsp; 01</small><h1>Animation Studio</h1>
+<p>Who smiles first? Give one actor a head start, then watch what the other actor seems to be thinking.</p></div>
+<div class="layout"><section>
+<canvas width="1248" height="522" id="stage" role="img" aria-label="Kabir on the left, Lina on the right"></canvas>
+<input aria-label="Timeline" type="range" id="timeline" min="0" max="95" value="0">
+<div class="row"><div class="controls"><button class="primary" id="play" disabled>Play</button><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+<select id="rate" aria-label="Playback speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select></div>
+<output id="time"></output></div>
+<div class="gauge" id="bars"></div>
+<div class="row"><button id="record" disabled>Save video ↓</button><button id="save">Save timing ↓</button><button id="reset">Reset</button></div>
+<p id="status" role="status">Loading the performance…</p>
+</section><aside><h3>Direct the take</h3>
+<select id="preset" aria-label="Acting direction"><option>Lina leads</option><option>Kabir leads</option><option>Both hesitate</option><option>In sync</option><option disabled>Your timing</option></select>
+<div id="panels"></div></aside></div>
+<section id="episode"><video controls playsinline preload="none" poster="cover.jpg" src="episode.mp4"><track label="Sound cues" kind="captions" srclang="en" src="audio.vtt"></video>
+<div><small>BUILD WITH ASHISH &nbsp; / &nbsp; 01:40</small><h2>How a Face Comes Alive</h2>
+<p>Watch a hairline change, a shoulder settle and a blink slow down. Look at the cheek before you look at the mouth.</p>
+<button class="jump" data-t="16">Shoulders</button><button class="jump" data-t="22">Hairline</button><button class="jump" data-t="35">Smile</button><button class="jump" data-t="62">Hands</button></div></section>
+<h3>How this studio works</h3><p>These are two short performances rendered in Blender. Each slider changes the timing or range of the recorded poses. The bars show three of the rig’s expression controls. A longer pause can turn a quick reply into a moment of doubt.</p>
+<p>Export a silent four-second take in a supported browser or save your timing as JSON. Everything runs locally.</p></main>
+<footer><span>Humanoit · Blender · Synthetic motion studies by Higgsfield</span><a href="/">Explore more builds ↗</a></footer>
+<script src="curves.js"></script><script src="studio.js"></script></body></html>
