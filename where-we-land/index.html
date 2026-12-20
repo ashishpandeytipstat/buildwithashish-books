@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Where We Land · A short paragliding game by Build with Ashish</title>
+<meta name="description" content="Fly home through the Himalayan foothills with your brother on the radio. Play Where We Land free in your desktop browser or watch the 40-second trailer.">
+<meta name="theme-color" content="#0d1d1e">
+<link rel="canonical" href="https://buildwithashish.co.in/where-we-land/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Where We Land · One last flight home">
+<meta property="og:description" content="Tomorrow the house changes hands. Tonight, fly the path you used to walk home from school. A free, six-minute game for desktop.">
+<meta property="og:image" content="https://buildwithashish.co.in/where-we-land/media/cover.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Tara gliding under an orange wing above a sunlit river in Where We Land">
+<meta property="og:url" content="https://buildwithashish.co.in/where-we-land/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="media/Book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/Italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(media/Geist.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Book;src:url(media/Book.woff2);font-display:swap}
+@font-face{font-family:Book;src:url(media/Italic.woff2);font-style:italic;font-display:swap}
+:root{--gold:#ffda9d;--ink:#0b1a1b;--page:min(86%,1230px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff9eb;font:400 17px/1.6 Geist,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:5px;text-decoration-color:#ffda9d90}
+a:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+h1,h2{font:400 1em/.86 Book,Georgia,serif;letter-spacing:-.054em;margin:0}
+em{color:var(--gold)}
+.shell{width:var(--page);margin:auto}
+.hero{isolation:isolate;position:relative;min-height:clamp(680px,94svh,63vw);display:grid;grid-template-rows:auto 1fr auto}
+.hero picture,.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:68% 50%}
+.hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#07191ceb,#0d1c218c 34%,transparent 66%),linear-gradient(0deg,var(--ink),transparent 28%,transparent 82%,#08141752)}
+nav,footer,.brand,.actions,.footline,.links,.btn,.playpause{display:flex;align-items:center}
+nav,.footline,footer{justify-content:space-between;gap:20px}
+nav{padding:35px 0}
+nav a,.actions a,.footline a{text-decoration:none}
+.brand,.over,.footline,.guide h3{font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:600;line-height:1.5}
+.brand{gap:13px;letter-spacing:.16em}
+nav>a:last-child{font-size:14px;font-weight:500;background:#0d1d1ee3;padding:10px 18px;border-radius:50px}
+.over{color:var(--gold);display:flex;align-items:center;gap:14px}
+.over:before{content:"";width:36px;height:1px;background:currentColor}
+h1{font-size:clamp(96px,10.5vw,173px);margin:.21em 0 .22em -.027em}
+.intro p{max-width:29em;line-height:1.55;font-size:clamp(17px,1.32vw,22px);text-shadow:0 1px 10px #0b1a1b;margin:0}
+.actions{gap:28px;flex-wrap:wrap;margin-top:32px}
+.btn,.playpause{gap:12px;justify-content:center;font-size:16px;font-weight:560;min-height:54px;transition:background .2s,color .2s}
+.btn{background:#fff4de;color:#132323;border-radius:60px;padding:14px 29px}
+.btn:hover{background:var(--gold);color:#07191c}
+.playpause svg{border-radius:50%;border:1px solid #fff9ebaa;padding:9px}
+.playpause:hover svg{border-color:currentColor}
+.footline{padding:46px 0 31px;color:#ebe8d9;letter-spacing:.15em}
+.footline a{color:var(--gold)}
+section{padding:90px 0 10px}
+h2{font-size:clamp(50px,5.6vw,86px);line-height:1.02;margin:20px 0}
+.story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.story p,.guide p,footer{color:#c2cdca}
+video{width:100%;display:block;aspect-ratio:2;background:black;margin-top:34px;box-shadow:0 20px 60px #06101085}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:38px}
+.guide h3{border-top:1px solid #e7d6ac55;padding-top:24px;color:var(--gold)}
+.guide p{font-size:16px}
+kbd{font:500 .9em Geist,sans-serif;padding:0 5px;border:1px solid #fff4de70;border-radius:4px;color:#fff6e9}
+.links{flex-wrap:wrap;gap:18px 32px;font-size:15px;margin:25px 0 70px}
+footer{border-top:1px solid #fff4de33;flex-wrap:wrap;padding:34px 0 50px;font-size:14px}
+.mobile{display:none}
+@media (max-aspect-ratio:5/4) and (min-width:761px){.hero{min-height:760px}.hero img{object-position:56%}h1{font-size:10.5vw}}
+@media(max-width:760px){
+ .hero{min-height:850px}.hero picture{height:61%}.hero img{object-position:50% 38%}
+ .hero:after{background:linear-gradient(0deg,var(--ink) 36%,transparent 61%,transparent 83%,#07191c9e)}
+ nav{padding:22px 0}.brand,.footline,.over{font-size:10px}.brand svg{width:29px}.brand{gap:8px}
+ nav>a:last-child{font-size:12px;padding:9px 13px}
+ .intro{align-self:end;margin-top:343px}
+ h1{font-size:clamp(66px,19vw,106px);margin:.23em 0 .3em}
+ .intro p{font-size:16px}.intro p br{display:none}
+ .actions{gap:18px;margin-top:25px}.btn,.playpause{font-size:15px}
+ .footline{padding:24px 0 0;font-size:10px;letter-spacing:.08em}
+ .story,.guide{display:block}.story p{font-size:16px}
+ section{padding-top:65px}.guide h3{margin-top:24px}
+ .links{margin-bottom:40px}.desktop{display:none}.mobile{display:block}
+ .playpause{background:#fff4de;color:#132323;border-radius:50px;padding:10px 22px}.playpause:hover{background:var(--gold);color:#132323}
+ .playpause svg{width:19px;padding:0;border:0}.footline a{font-size:0}.footline a:after{font-size:10px;content:'Guide ↓'}
+}
+@media(max-width:390px){.hero{min-height:810px}.intro{margin-top:300px}.brand{letter-spacing:.06em}nav{gap:4px}.footline{gap:4px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<picture><source media="(max-width:760px)" srcset="media/mobile.webp"><img src="media/valley.webp" fetchpriority="high" alt="Tara flying a saffron and green paraglider over a river beneath snow-covered peaks"></picture>
+<nav class="shell"><a href="/" class="brand"><svg width="43" height="26" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 23 16 2l9 13M10 23l10-14m-3 14L29 6l14 17M25 12l7 11"/></svg>Build with Ashish</a><a href="#guide">How to play</a></nav>
+<div class="shell intro">
+<div class="over">A short paragliding game</div>
+<h1>Where We<br><em>Land</em></h1>
+<p>Tomorrow the house belongs to someone else.<br> Tonight, fly home with your brother on the radio.</p>
+<div class="actions"><div class="desktop"><a class="btn" href="play/">Play free <svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h19m-8-8 8 8-8 8"/></svg></a></div>
+<a class="playpause" href="#trailer"><svg width="34" height="34" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg>Watch trailer · 0:40</a></div>
+</div>
+<div class="shell footline"><span>6 min &nbsp; · &nbsp; Single player &nbsp; · &nbsp; Desktop</span><a href="#guide">Flight guide ↓</a></div>
+</header>
+<section class="shell" id="trailer" aria-labelledby="trailer-name">
+<div class="story"><div><div class="over">The trailer &nbsp; / &nbsp; 40 seconds</div><h2 id="trailer-name">One more <em>evening.</em></h2></div>
+<p>Tara’s mum wants a picture of the walk home from school. From the air, can you find the red school, the footbridge and the blue roof? Down in the meadow, Dev has put the kettle on.</p></div>
+<video preload="none" poster="media/ridge.webp" controls playsinline aria-label="Where We Land trailer"><source src="media/trailer.mp4" type="video/mp4"><track kind="captions" label="English" srclang="en" src="media/trailer.vtt"> <a href="media/trailer.mp4">Watch the trailer</a></video>
+</section>
+<section class="shell" id="guide" aria-labelledby="guide-name">
+<div class="over">Flight guide</div><h2 id="guide-name">Your first <em>flight.</em></h2>
+<p>Play in desktop Chrome or Edge with a keyboard and hardware acceleration enabled. Headphones help you hear Dev over the wind.</p>
+<div class="guide">
+<div><h3>01 &nbsp; The ridge</h3><p>Turn on Flight assist before you begin for a guided route. Press <kbd>T</kbd> to walk to the wing, then <kbd>E</kbd> to clip in and launch.</p></div>
+<div><h3>02 &nbsp; The valley</h3><p>Steer with <kbd>A</kbd> and <kbd>D</kbd>. Press <kbd>E</kbd> when a landmark comes into view to take a photo. You can finish the trip even if you miss one.</p></div>
+<div><h3>03 &nbsp; The meadow</h3><p>After landing, follow the path to the white van. Stop to pet Moti along the way. Your photos shape what you can tell Dev.</p></div>
+</div>
+<div class="links"><a href="play/" class="btn">Play on desktop ↗</a><a href="field-guide.pdf">Read the field guide (PDF)</a><a href="play/index.html" download="Where We Land.html">Download offline game (30 MB)</a></div>
+</section>
+</main>
+<footer class="shell"><a href="/">← Build with Ashish</a><a href="credits.txt">Game credits and licences</a></footer>
+<script>
+const trailer=document.querySelector('video');
+document.querySelector('.playpause').addEventListener('click',event=>{
+ event.preventDefault();
+ trailer.scrollIntoView({block:'center'});
+ trailer.focus({preventScroll:true});
+ trailer.play().catch(()=>{});
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)trailer.pause()});
+</script>
+</body>
+</html>
