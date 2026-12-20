@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00.670 --> 00:03.885
+The fastest way to spot a fake
+motorcycle in a game?
+
+00:03.920 --> 00:06.883
+Watch the front tire when the rider
+hits the brakes.
+
+00:10.143 --> 00:12.048
+Welcome to Build with Ashish.
+
+00:12.083 --> 00:16.678
+Today we're taking the Kestrel 47
+from an empty Blender scene to a
+
+00:16.713 --> 00:18.501
+mountain road in Unreal Engine.
+
+00:20.543 --> 00:21.878
+This is a scripted build.
+
+00:21.913 --> 00:26.068
+Blender's Python tools let us change
+a dimension, rerun the assembly,
+
+00:26.103 --> 00:27.208
+and check the result.
+
+00:27.243 --> 00:29.195
+Here's the first decision that
+matters.
+
+00:32.377 --> 00:35.792
+Start with the axles, a metre and
+fifty-two centimetres apart.
+
+00:35.827 --> 00:39.362
+The rear wheel swings around a pivot
+behind the engine.
+
+00:39.397 --> 00:41.874
+The shock connects that arm to the
+frame.
+
+00:44.343 --> 00:47.308
+Build one spoke between the hub and
+the rim.
+
+00:47.343 --> 00:51.048
+Rotate that pattern 36 times,
+alternating sides.
+
+00:51.083 --> 00:54.394
+Then stagger the blocks along the
+shoulders of the tyre.
+
+00:56.343 --> 00:58.368
+Now watch the gold links.
+
+00:58.403 --> 01:02.198
+Each one follows the same loop with
+a different starting point.
+
+01:02.233 --> 01:05.753
+Two straight runs join the arcs
+around the sprockets.
+
+01:07.177 --> 01:11.092
+In the first render, the chain was
+too close to the swingarm.
+
+01:11.127 --> 01:15.687
+Moving the chain line out by 4 cm
+gave the links clearance.
+
+01:16.910 --> 01:19.475
+Split the front end into three
+movements.
+
+01:19.510 --> 01:23.465
+The bars turn, the lower fork
+slides, and the wheel spins.
+
+01:23.500 --> 01:25.525
+The brake disc follows the wheel.
+
+01:25.560 --> 01:27.788
+The caliper stays with the fork.
+
+01:29.277 --> 01:32.542
+Next, the twin cylinder casting,
+radiator and exhaust.
+
+01:32.577 --> 01:33.852
+Follow those two pipes.
+
+01:33.887 --> 01:37.555
+They meet below the engine and feed
+one silencer on the right.
+
+01:40.377 --> 01:43.452
+The other side carries a blue nitro
+bottle.
+
+01:43.487 --> 01:46.444
+You'll see what that does when we
+get to the bridge.
+
+01:47.510 --> 01:49.765
+The tank sets the width of the bike.
+
+01:49.800 --> 01:51.755
+The saddle narrows towards the
+front,
+
+01:51.790 --> 01:54.415
+leaving space for the rider's knees.
+
+01:54.450 --> 01:57.134
+A dark stripe ties the number boards
+together.
+
+01:58.943 --> 02:02.158
+A pair of stacked lights keeps the
+nose narrow.
+
+02:02.193 --> 02:04.528
+Behind that screen is a navigation
+tower.
+
+02:04.563 --> 02:08.541
+The bars have to turn without taking
+the whole dashboard with them.
+
+02:10.477 --> 02:12.752
+Build the rider from the contact
+points out.
+
+02:12.787 --> 02:14.182
+Boots on the pegs.
+
+02:14.217 --> 02:15.432
+Gloves on the grips.
+
+02:15.467 --> 02:18.291
+Then work back through the elbows to
+the shoulders.
+
+02:20.543 --> 02:21.358
+Here's the test.
+
+02:21.393 --> 02:23.068
+Turn the bars, compress the
+suspension,
+
+02:23.103 --> 02:25.428
+and roll the bike from side to side.
+
+02:25.463 --> 02:27.811
+Watch the outside wrist as the rider
+leans.
+
+02:31.310 --> 02:33.695
+Hide the rider and look at the rear
+axle.
+
+02:33.730 --> 02:35.065
+The wheel moves in an arc.
+
+02:35.100 --> 02:36.845
+The shock changes length.
+
+02:36.880 --> 02:40.381
+The chain moves even when the camera
+is on the other side.
+
+02:42.910 --> 02:47.885
+To get into Unreal, we export each
+moving group in its own local
+
+02:47.920 --> 02:48.435
+coordinates.
+
+02:48.470 --> 02:52.075
+A small file records which part
+belongs to which pivot.
+
+02:52.110 --> 02:55.030
+That lets the game rebuild the
+hierarchy.
+
+02:56.810 --> 02:58.865
+And this is why we test.
+
+02:58.900 --> 03:00.725
+Where did the wheels go?
+
+03:00.760 --> 03:03.835
+The mirror and the rear wheel shared
+a name.
+
+03:03.870 --> 03:06.365
+Replacing one shifted the attachment
+list.
+
+03:06.400 --> 03:10.378
+A unique name and a check on every
+parent fixed it.
+
+03:10.843 --> 03:15.528
+The bike checks both wheels against
+the ground 120 times a second.
+
+03:15.563 --> 03:17.008
+Braking loads the front.
+
+03:17.043 --> 03:18.808
+Acceleration loads the rear.
+
+03:18.843 --> 03:22.067
+Damping keeps the chassis from
+bouncing forever.
+
+03:24.077 --> 03:29.832
+In Where We Land, open Free Roam or
+Mountain Relay and pick Kestrel 47.
+
+03:29.867 --> 03:32.072
+Trail favours loose surfaces.
+
+03:32.107 --> 03:34.302
+Rally is the all rounder.
+
+03:34.337 --> 03:36.782
+Raid has the longest gearing.
+
+03:37.243 --> 03:40.508
+From the chase camera, watch the
+rider tip in.
+
+03:40.543 --> 03:43.818
+The faster you go, the less the bars
+need to turn.
+
+03:43.853 --> 03:48.288
+On dirt, a short tap on the rear
+brake lets the back step out.
+
+03:49.343 --> 03:51.468
+Press F6 to bring in the rain.
+
+03:51.503 --> 03:54.928
+As the road takes on water, there's
+less grip for turning and braking.
+
+03:54.963 --> 03:56.878
+Give yourself room before the bend.
+
+03:59.943 --> 04:01.878
+Straighten the bike, then hold
+Shift.
+
+04:01.913 --> 04:03.118
+That's the nitro.
+
+04:03.153 --> 04:06.517
+Listen for the gear changes and watch
+the blue flame at the exhaust.
+
+04:11.043 --> 04:12.128
+And that's the Kestrel.
+
+04:12.163 --> 04:14.388
+Built in Blender, riding in Unreal
+Engine.
+
+04:14.423 --> 04:15.678
+This is Build with Ashish.
+
+04:15.713 --> 04:17.190
+See you on the next build.

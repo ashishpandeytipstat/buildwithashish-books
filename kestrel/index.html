@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrel 47 · Build with Ashish</title>
+<meta name="description" content="Build a rally motorcycle from an empty Blender scene and ride it in Where We Land. Watch the episode, open the Blender kit and download the Unreal Engine game.">
+<meta name="theme-color" content="#0b1218"><meta property="og:title" content="Kestrel 47 · From Blender to a mountain road">
+<meta property="og:type" content="video.episode"><meta property="og:description" content="A four-minute workshop, an editable rally bike and a game you can ride it in.">
+<meta property="og:image" content="https://buildwithashish.co.in/kestrel/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg"><link rel="canonical" href="https://buildwithashish.co.in/kestrel/">
+<style>
+@font-face{font-family:Geist;src:url(/where-we-land/media/Geist.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}body{--ink:#fff9ef;--mint:#dcff54;--muted:#adbcc7;--line:#2b3740;background:#0b1218;color:var(--ink);margin:auto;max-width:1350px;padding:0 5vw;font:17px/1.52 Geist,system-ui,sans-serif}
+header,nav,.brand,footer,.actions{display:flex;align-items:center;gap:20px;justify-content:space-between}header,footer{padding:24px 0;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--mint)}:focus-visible{outline:3px solid #ff714d;outline-offset:4px}
+.brand{gap:16px;font:bold italic 16px Arial;letter-spacing:.01em;text-transform:uppercase}
+.brand:before{content:"";transform:skew(-20deg);width:8px;height:21px;background:#ff5935;box-shadow:11px 0 #ff8a54,22px 0 var(--mint);margin-right:16px}
+nav{font-size:14px;color:var(--muted)}main{padding-top:44px}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-.048em;line-height:1.03;text-wrap:balance}h1{font-size:clamp(44px,6.2vw,90px);font-weight:800}h1 span{color:#ff6044}h2{font-size:clamp(30px,3.4vw,50px)}.label,small,time{font:600 13px/1.5 Consolas,monospace;letter-spacing:.075em;color:var(--mint);text-transform:uppercase}.label{margin-bottom:13px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}.intro p{max-width:450px}
+p{color:var(--muted)}.cinema{display:grid;grid-template-columns:1fr 275px;background:#111d25;border:1px solid var(--line);border-radius:13px;overflow:hidden}video{width:100%;display:block;aspect-ratio:16/9;background:#080d10}
+aside{position:relative}.list{position:absolute;inset:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#425260 transparent}button{background:none;color:#ede9e0;text-align:left;font:500 14px/1.3 Geist,system-ui;display:flex;gap:14px;border:0;border-bottom:1px solid var(--line);width:100%;padding:16px 15px;cursor:pointer}button[aria-current]{background:#26343c;box-shadow:inset 3px 0 var(--mint)}time{font-size:12px}
+small{color:#99aab4;text-transform:none;letter-spacing:0;font-weight:400}.actions{margin:18px 0 40px;justify-content:start;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;background:var(--mint);padding:13px 20px;border:1px solid var(--mint);font-size:16px;font-weight:700;color:#10171d;border-radius:6px}.btn:hover{color:#0c141b;background:white}.alt{color:var(--ink);border-color:#64757f;background:transparent}
+.feature{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6%;border-top:1px solid var(--line);padding:60px 0}.feature p{margin:18px 0;max-width:54ch}.feature img{display:block;width:100%;border-radius:10px}.feature .btn{margin:4px 0 10px}.feature small{display:block;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.plain{color:var(--mint);text-decoration:underline;text-underline-offset:4px}details{margin:10px 0;color:var(--muted);font-size:15px}summary{cursor:pointer;color:var(--ink)}
+@media(max-width:900px){.intro{align-items:start;flex-direction:column;gap:12px}.intro p{max-width:650px}.cinema{display:block}.list{display:flex;position:static}.list button{min-width:185px;flex-direction:column;gap:6px;line-height:1.3;padding:12px}.feature{padding:35px 0;gap:25px}.brand{font-size:14px}}
+@media(max-width:700px){body{font-size:16px}header{gap:10px}nav{gap:13px}nav a:first-child{display:none}main{padding-top:28px}.intro{margin-bottom:20px}.actions .btn{flex:1;white-space:nowrap;justify-content:center;padding:12px 8px;font-size:14px}.feature{display:flex;flex-direction:column;align-items:start}.feature img{order:-1}footer{flex-wrap:wrap}.actions{margin-bottom:24px}button{font-size:13px}}
+</style></head>
+<body><header><a href="/" class="brand">Build with Ashish</a><nav><a href="#kit">Blender kit</a><a href="/where-we-land/">Where We Land ↗</a></nav></header>
+<main><div class="intro"><div><div class="label">Workshop &nbsp; / &nbsp; Episode 01 &nbsp; · &nbsp; 04:22</div><h1>Kestrel <span>47</span></h1></div>
+<p>How do you make a rally bike feel heavy when it brakes? Follow the front wheel from an empty Blender scene to a rain-soaked road in Unreal Engine.</p></div>
+<div class="cinema" id="watch"><video controls playsinline preload="none" aria-label="Kestrel 47, a Build with Ashish episode" poster="cover.jpg" src="watch.mp4"><track kind="captions" src="english.vtt" srclang="en" label="English"></video>
+<aside aria-label="Jump to a chapter"><div class="list"><button type="button" data-s="0.000"><time>00:00</time>Front wheel test</button>
+<button type="button" data-s="9.833"><time>00:09</time>Build with Ashish</button>
+<button type="button" data-s="20.233"><time>00:20</time>Scripted assembly in Blender</button>
+<button type="button" data-s="32.067"><time>00:32</time>The wheelbase and suspension</button>
+<button type="button" data-s="44.033"><time>00:44</time>Wheels and tyre blocks</button>
+<button type="button" data-s="56.033"><time>00:56</time>A working chain</button>
+<button type="button" data-s="66.867"><time>01:06</time>Fixing chain clearance</button>
+<button type="button" data-s="76.600"><time>01:16</time>Steering and brake rotors</button>
+<button type="button" data-s="88.967"><time>01:28</time>The twin and exhaust</button>
+<button type="button" data-s="100.067"><time>01:40</time>Nitro reservoir</button>
+<button type="button" data-s="107.200"><time>01:47</time>Bodywork and race numbers</button>
+<button type="button" data-s="118.633"><time>01:58</time>Lights and controls</button>
+<button type="button" data-s="130.167"><time>02:10</time>Rider contact points</button>
+<button type="button" data-s="140.233"><time>02:20</time>Testing the rig</button>
+<button type="button" data-s="151.000"><time>02:31</time>Suspension in motion</button>
+<button type="button" data-s="162.600"><time>02:42</time>Bringing the bike into Unreal</button>
+<button type="button" data-s="176.500"><time>02:56</time>Why the wheels disappeared</button>
+<button type="button" data-s="190.533"><time>03:10</time>Damping and load transfer</button>
+<button type="button" data-s="203.767"><time>03:23</time>Three riding setups</button>
+<button type="button" data-s="216.933"><time>03:36</time>Steering on loose surfaces</button>
+<button type="button" data-s="229.033"><time>03:49</time>Wet braking</button>
+<button type="button" data-s="239.633"><time>03:59</time>Nitro on Lake Run</button>
+<button type="button" data-s="250.733"><time>04:10</time>Kestrel 47</button></div></aside></div>
+<div class="actions"><a class="btn" href="Kestrel-47-Build-Along.zip" download>Blender kit ↓</a><a class="btn alt" href="/where-we-land/">Browser game ↗</a><small>English captions · Narrated with an AI version of Ashish’s voice</small></div>
+<section class="feature" id="kit"><img src="chain.webp" alt="Gold chain running past the swingarm to the rear sprocket" width="1024" style="height:auto">
+<div><div class="label">01 &nbsp; / &nbsp; The workshop</div><h2>Follow one of the 92 links.</h2><p>Hide the rider and scrub the eight-second rig test. Watch how the rear axle swings around its pivot while the shock changes length. Then change a paint colour or rebuild the bike from the scripts.</p>
+<a class="btn alt" href="Kestrel-47-Build-Along.zip" download>Download the build-along kit ↓</a><small>ZIP · 12.5 MB · Blender 5.3 · Extract and open START HERE.md</small></div></section>
+
+</main><footer><a href="/">← All builds</a><a href="/where-we-land/">Play the browser edition →</a></footer>
+<script>
+const v=document.querySelector('video'),buttons=[...document.querySelectorAll('button')],list=document.querySelector('.list');
+let active;
+function mark(){
+ const b=buttons.filter(t=>Number(t.dataset.s)<=v.currentTime+.015).pop()||buttons[0];
+ if(active===b)return;
+ if(active)active.removeAttribute('aria-current');
+ active=b;b.setAttribute('aria-current','true');
+ if(!list.matches(':hover,:focus-within')){
+  const r=b.getBoundingClientRect(),box=list.getBoundingClientRect();
+  if(r.bottom>box.bottom||r.top<box.top)list.scrollTop+=r.top-box.top-46;
+  if(r.right>box.right||r.left<box.left)list.scrollLeft+=r.left-box.left;
+ }
+}
+for(const b of buttons)b.onclick=()=>{v.currentTime=Number(b.dataset.s);v.play().catch(()=>{});mark()};
+v.ontimeupdate=mark;mark();
+</script></body></html>
