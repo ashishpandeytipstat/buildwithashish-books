@@ -5,6 +5,13 @@ The flight, staging, dialogue and score were written for this game. The characte
 route, weather, flight instruments and terrain near the flight path are fictionalized.
 The game is for entertainment. Do not use it as pilot instruction or navigation.
 
+SUMMIT RELAY
+
+Cybertruck model by Ashish, adapted from his Blender studio scene for the
+game. The original rally car, track, garage, driving model and challenges
+were developed for Where We Land. The vehicles use fictional arcade tuning.
+This is an independent project.
+
 VALLEY AIR CLUB
 
 The original in-game aircraft, paint schemes and cockpit layouts are interpretations

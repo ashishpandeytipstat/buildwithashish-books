@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Where We Land · Paragliding and Kitfox flights by Build with Ashish</title>
-<meta name="description" content="Fly home through the Himalayan foothills with your brother on the radio. Paraglide home or fly five Kitfox planes. Play for free on phone or desktop.">
+<title>Where We Land · Paragliding, Kitfox flights and Summit Relay</title>
+<meta name="description" content="Fly home through the Himalayan foothills with your brother on the radio. Paraglide home, fly five Kitfox planes or race Summit Relay. Play for free on phone or desktop.">
 <meta name="theme-color" content="#0d1d1e">
 <link rel="canonical" href="https://buildwithashish.co.in/where-we-land/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Where We Land · One last flight home">
-<meta property="og:description" content="Tomorrow the house changes hands. Tonight, fly the path you used to walk home from school. A free paragliding story and five Kitfox planes for phone and desktop.">
+<meta property="og:description" content="Tomorrow the house changes hands. Tonight, fly the path you used to walk home from school. A free story, five Kitfox planes and an arcade race for phone and desktop.">
 <meta property="og:image" content="https://buildwithashish.co.in/where-we-land/media/cover.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -103,7 +103,17 @@ a.btn{text-decoration:none}
 .showroom .over{letter-spacing:.15em}
 .showroom p,#guide>p{color:#c2cdca;max-width:54em}
 .showroom .btn{display:inline-flex;margin-top:9px}
-#hangar video{aspect-ratio:16/9}
+#hangar video,#racefilm,#truckfilm{aspect-ratio:16/9}
+#truckfilm{margin:0}
+#truckbay{margin:56px auto 0}
+#truckbay .btn{text-decoration:none}
+#truckbay h3{font-size:clamp(39px,3.92vw,63px)}
+#truckbay p{font-size:16px}
+#summit .links{margin-bottom:0}
+.relaywatch{color:var(--gold);font-size:15px;text-decoration:none;display:inline-block;padding:10px 0}
+.relaywatch:hover{text-decoration:underline}
+@media(max-width:600px){.actions .playpause{padding-inline:4px}.hero .actions{row-gap:10px}.hero .actions .btn,.hero .actions .playpause{font-size:13px}}
+@media(max-width:370px){.hero .actions .btn{font-size:12px;padding-inline:11px}.hero .actions .playpause{font-size:12px}.hero .actions .playpause svg{width:21px;height:21px}}
 #hangar .movie{margin-top:60px}
 .watchlink{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:15px;text-decoration:none;min-height:46px}
 .watchlink:hover{text-decoration:underline}
@@ -120,15 +130,34 @@ a.btn{text-decoration:none}
 <picture><source media="(max-width:760px)" srcset="media/mobile.webp"><img src="media/valley.webp" fetchpriority="high" alt="Tara flying a saffron and green paraglider over a river beneath snow-covered peaks"></picture>
 <nav class="shell"><a href="/" class="brand"><svg width="43" height="26" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 23 16 2l9 13M10 23l10-14m-3 14L29 6l14 17M25 12l7 11"/></svg>Build with Ashish</a><a href="#guide">How to play</a></nav>
 <div class="shell intro">
-<div class="over">Paragliding &nbsp; / &nbsp; Kitfox flights</div>
+<div class="over">Story &nbsp; / &nbsp; Air Club &nbsp; / &nbsp; Arcade</div>
 <h1>Where We<br><em>Land</em></h1>
 <p>Tomorrow the house belongs to someone else.<br> Tonight, fly home with your brother on the radio.</p>
 <div class="actions"><div class="desktop"><a class="btn" href="play/">Play story <svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h19m-8-8 8 8-8 8"/></svg></a></div>
 <a class="btn ghost" href="play/#hangar">Fly a Kitfox ↗</a>
+<a class="btn ghost" href="play/#relay">Summit Relay ↗</a>
 <a class="playpause" href="#trailer"><svg width="34" height="34" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg>Story trailer · 0:40</a></div>
 </div>
 <div class="shell footline"><span>Free &nbsp; · &nbsp; Phone &amp; desktop &nbsp; · &nbsp; 1 player</span><a href="#guide">Flight guide ↓</a></div>
 </header>
+<section class="shell" id="summit" aria-labelledby="relay-name">
+<div class="story"><div><div class="over">Arcade &nbsp; / &nbsp; 9.3 km &nbsp; / &nbsp; 35 gates</div><h2 id="relay-name">Summit <em>Relay.</em></h2></div>
+<div><p>Race the high road to the edge of the ridge. Open your glider as the asphalt runs out. Switch to a Kitfox over the lake, then drop back onto four wheels for the finish.</p>
+<a class="relaywatch" href="#racefilm">▶ &nbsp; Watch the relay · 0:27</a></div></div>
+<video id="racefilm" aria-label="Racing Summit Relay in the game" controls playsinline preload="none" poster="media/relay.webp"><source src="media/relay.mp4" type="video/mp4"><track kind="captions" label="English" srclang="en" src="media/relay.vtt"><a href="media/relay.mp4">Watch Summit Relay</a></video>
+<div class="guide">
+<div><h3>01 &nbsp; Choose a setup</h3><p>Trail recharges nitro fastest. Sport pairs a quick car with the Super Sport. Sprint puts you in the fastest car and the Speedster. Each has a separate record.</p></div>
+<div><h3>02 &nbsp; Switch at speed</h3><p>Steer for the middle of each gate. Tap a vehicle or press <kbd>1</kbd> for Rally, <kbd>2</kbd> for Glider or <kbd>3</kbd> for Kitfox. Hold Nitro or <kbd>Shift</kbd> to boost. Clean gates refill the tank.</p></div>
+<div><h3>03 &nbsp; Leave the route</h3><p>Choose Free roam to head off the ridge without a timer. Find 15 gold beacons from the road or the air. Open Map or press <kbd>M</kbd> to set a destination or return to a discovery.</p></div>
+</div>
+<div class="links"><a class="btn" href="play/#relay">Start Summit Relay →</a><a href="play/#roam">Explore the mountains ↗</a><a href="#truckbay">See Ashish’s Cybertruck ↓</a></div>
+<div class="showroom" id="truckbay">
+<figure><video id="truckfilm" aria-label="Ashish’s Cybertruck on the Summit Relay course" controls playsinline preload="none" poster="media/cybertruck.webp"><source src="media/cybertruck.mp4" type="video/mp4"><track kind="captions" label="English" srclang="en" src="media/cybertruck.vtt"><a href="media/cybertruck.mp4">Watch the Cybertruck</a></video></figure>
+<div><div class="over">Garage &nbsp; / &nbsp; 02 cars</div><h3>Ashish’s <em>Cybertruck.</em></h3>
+<p>Ashish built this pickup in Blender. Try its electric launch and four-wheel steering on the same bends as the rally car. Tap the car name in the garage to swap vehicles.</p>
+<a class="btn" href="play/#truck">Drive the Cybertruck →</a></div>
+</div>
+</section>
 <section class="shell" id="hangar" aria-labelledby="club-title">
 <div class="story"><div><div class="over">Valley Air Club &nbsp; / &nbsp; 05 aircraft</div><h2 id="club-title">The Kitfox <em>hangar.</em></h2></div>
 <div><p>Look down through the door at the lake. Follow the river back to the white landing marks. Try the same approach in five very different planes, then watch your touchdown from the grass.</p>
@@ -163,30 +192,32 @@ a.btn{text-decoration:none}
 <div><h3>03 &nbsp; Come back</h3><p>Keep the white marks in view. Aim for the green speed and level out just above the strip. Tap Assist or press <kbd>G</kbd> to hand control back. In Free flight, Final skips to the approach.</p></div>
 </div>
 <p><strong>Fly with Tara.</strong> On the school run, pause and choose <strong>Follow Tara</strong>. Her orange wing retraces your last completed paragliding flight, or a guided route on your first visit. Change camera to return to your plane.</p>
-<div class="links"><a href="play/#hangar" class="btn">Open hangar →</a><a href="#hangar">Compare the planes ↑</a></div>
+<div class="links"><a href="play/#hangar" class="btn">Open hangar →</a><a href="valley-air-club.pdf">Kitfox flight guide (PDF)</a><a href="#hangar">Compare the planes ↑</a></div>
 <div class="over">Paragliding &nbsp; / &nbsp; 6 minutes</div><h2>Fly <em>home.</em></h2>
 <div class="guide">
 <div><h3>01 &nbsp; The ridge</h3><p>Turn on Flight assist before you begin for a guided route. Tap <strong>To wing</strong> or press <kbd>T</kbd>. Tap the launch prompt or press <kbd>E</kbd> to clip in.</p></div>
 <div><h3>02 &nbsp; The valley</h3><p>Steer with the stick or <kbd>A</kbd> and <kbd>D</kbd>. Tap <strong>Take photo</strong> or press <kbd>E</kbd> when a landmark comes into view to take a photo. You can finish the trip even if you miss one.</p></div>
 <div><h3>03 &nbsp; The meadow</h3><p>After landing, follow the path to the white van. Stop to pet Moti along the way. Your photos shape what you can tell Dev.</p></div>
 </div>
-<div class="links"><a href="play/" class="btn">Play the story →</a><a href="field-guide.pdf">Paragliding guide (PDF)</a><a href="play/index.html" download="Where We Land.html">Download for desktop (32 MB)</a></div>
+<div class="links"><a href="play/" class="btn">Play the story →</a><a href="field-guide.pdf">Paragliding guide (PDF)</a><a href="play/index.html" download="Where We Land.html">Download for desktop (35 MB)</a></div>
 </section>
 <p style="font-size:14px;padding-bottom:32px">The aircraft use fictional paint schemes, equipment and handling. This game is for entertainment only.</p>
 </main>
 <footer class="shell"><a href="/">← Build with Ashish</a><a href="credits.txt">Game credits and licences</a></footer>
 <script>
-const trailer=document.querySelector('#trailer video'),film=document.querySelector('#clubfilm');
-for(const [link,v,other] of [['.playpause',trailer,film],['.watchlink',film,trailer]]){
+const trailer=document.querySelector('#trailer video'),film=document.querySelector('#clubfilm'),race=document.querySelector('#racefilm');
+const truck=document.querySelector('#truckfilm'),films=[trailer,film,race,truck];
+truck.addEventListener('play',()=>films.forEach(other=>{if(other!==truck)other.pause()}));
+for(const [link,v] of [['.playpause',trailer],['.watchlink',film],['.relaywatch',race]]){
  document.querySelector(link).addEventListener('click',event=>{
   event.preventDefault();
   v.scrollIntoView({block:'center'});
   v.focus({preventScroll:true});
   v.play().catch(()=>{});
  });
- v.addEventListener('play',()=>other.pause());
+ v.addEventListener('play',()=>films.forEach(other=>{if(other!==v)other.pause()}));
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden){trailer.pause();film.pause()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){films.forEach(v=>v.pause())}});
 const small=(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&Math.min(screen.width,screen.height)<900;
 const path=small?'play/phone/':'play/';
 if(small)for(const a of document.querySelectorAll('a[href^="play/"]:not([download])'))a.setAttribute('href',a.getAttribute('href').replace('play/',path));
