@@ -1,0 +1,15 @@
+{
+  "name":"Where We Land",
+  "short_name":"Where We Land",
+  "id":"./",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#162428",
+  "theme_color":"#162428",
+  "description":"Fly five Kitfox aircraft or paraglide home with Dev on the radio.",
+  "icons":[
+    {"src":"club-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"club-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

@@ -5,6 +5,19 @@ The flight, staging, dialogue and score were written for this game. The characte
 route, weather, flight instruments and terrain near the flight path are fictionalized.
 The game is for entertainment. Do not use it as pilot instruction or navigation.
 
+VALLEY AIR CLUB
+
+The original in-game aircraft, paint schemes and cockpit layouts are interpretations
+of the Kitfox Series 7 STi, Super Sport and Speedster, Classic IV and Series 5 Vixen.
+The instruments, power, operating limits and navigation cues serve the game.
+No affiliation with or endorsement by Kitfox Aircraft is implied.
+
+Kitfox Aircraft model reference
+https://kitfoxaircraft.com/
+https://kitfoxaircraft.com/wp-content/uploads/Wing.pdf
+Historical background, KITPLANES
+https://www.kitplanes.com/buying-used-kitfox/
+
 THIRD-PARTY MATERIAL
 
 The large-scale terrain starts with elevation data from Mapzen Terrain Tiles.

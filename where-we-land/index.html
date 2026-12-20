@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Where We Land · A short paragliding game by Build with Ashish</title>
-<meta name="description" content="Fly home through the Himalayan foothills with your brother on the radio. Play Where We Land free in your desktop browser or watch the 40-second trailer.">
+<title>Where We Land · Paragliding and Kitfox flights by Build with Ashish</title>
+<meta name="description" content="Fly home through the Himalayan foothills with your brother on the radio. Paraglide home or fly five Kitfox planes. Play for free on phone or desktop.">
 <meta name="theme-color" content="#0d1d1e">
 <link rel="canonical" href="https://buildwithashish.co.in/where-we-land/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Where We Land · One last flight home">
-<meta property="og:description" content="Tomorrow the house changes hands. Tonight, fly the path you used to walk home from school. A free, six-minute game for desktop.">
+<meta property="og:description" content="Tomorrow the house changes hands. Tonight, fly the path you used to walk home from school. A free paragliding story and five Kitfox planes for phone and desktop.">
 <meta property="og:image" content="https://buildwithashish.co.in/where-we-land/media/cover.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -85,6 +85,33 @@ footer{border-top:1px solid #fff4de33;flex-wrap:wrap;padding:34px 0 50px;font-si
 }
 @media(max-width:390px){.hero{min-height:810px}.intro{margin-top:300px}.brand{letter-spacing:.06em}nav{gap:4px}.footline{gap:4px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+a.btn{text-decoration:none}
+.actions{gap:16px}
+.actions .ghost{background:#0b1a1b66;border:1px solid #ffecceab;color:#fff4de}
+.actions .ghost:hover{background:var(--gold);color:var(--ink)}
+.playpause{margin-left:8px}
+.fleet{margin:28px auto 10px;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.fleet button,.viewtoggle{display:flex;align-items:center;gap:10px;padding:13px 20px;min-height:46px;border:1px solid #ffefcd52;border-radius:45px;font:500 15px/1.2 Geist,sans-serif;color:inherit;background:transparent;cursor:pointer}
+.fleet button:before{content:"";width:10px;height:10px;background:var(--paint);border-radius:50%;box-shadow:0 0 0 1px #fff4de33}
+.fleet button:hover,.viewtoggle:hover{border-color:var(--gold)}
+.fleet button[aria-pressed=true]{color:var(--ink);background:#fff4de}
+.showroom{display:grid;grid-template-columns:1.93fr 1fr;align-items:center;gap:4%;margin-top:22px}
+.showroom figure{position:relative;margin:0;isolation:isolate}
+.showroom img{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.viewtoggle{position:absolute;bottom:5%;right:3%;background:#0b1a1bd9;backdrop-filter:blur(8px)}
+.showroom h3{font:400 clamp(44px,4.4vw,76px)/1.03 Book,Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.showroom .over{letter-spacing:.15em}
+.showroom p,#guide>p{color:#c2cdca;max-width:54em}
+.showroom .btn{display:inline-flex;margin-top:9px}
+#hangar video{aspect-ratio:16/9}
+#hangar .movie{margin-top:60px}
+.watchlink{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:15px;text-decoration:none;min-height:46px}
+.watchlink:hover{text-decoration:underline}
+#guide h3{letter-spacing:.16em}
+@media(max-width:1050px){.showroom{grid-template-columns:1.65fr 1fr}.showroom p{font-size:16px}.actions .playpause{margin-left:0}}
+@media(max-width:835px){.showroom{display:flex;flex-direction:column;align-items:start;gap:26px}.showroom figure{width:100%}.fleet button,.viewtoggle{font-size:14px;padding:11px 15px}.actions .playpause{color:#fff4de;background:transparent;padding:0;gap:8px}.actions .playpause:hover{color:var(--gold)}.playpause svg{width:25px;border:1px solid #fff8;padding:6px;height:25px}.hero .desktop{display:block}.actions{gap:4px 10px}.actions .btn{gap:6px;padding:11px 18px;min-height:49px}.footline{padding-top:15px}}
+@media(max-width:480px){.fleet{gap:8px}.fleet button{font-size:13px;padding:10px 13px;gap:7px}.hero{min-height:0}.intro{margin-top:clamp(258px,72vw,330px)}.hero picture{height:58%}.hero:after{background:linear-gradient(0deg,var(--ink) 40%,transparent 65%,transparent 84%,#07191c9e)}.footline{font-size:9px}.actions .btn{padding:11px 14px;font-size:14px}.actions .btn svg{width:15px}.actions .playpause{font-size:14px}.viewtoggle{font-size:13px;padding:8px 14px;min-height:43px}.links{gap:16px}.links .btn{width:100%}}
+@media(max-width:350px){.actions .btn{font-size:13px;padding:10px 12px}.actions .btn svg,.footline a{display:none}.intro p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -93,40 +120,101 @@ footer{border-top:1px solid #fff4de33;flex-wrap:wrap;padding:34px 0 50px;font-si
 <picture><source media="(max-width:760px)" srcset="media/mobile.webp"><img src="media/valley.webp" fetchpriority="high" alt="Tara flying a saffron and green paraglider over a river beneath snow-covered peaks"></picture>
 <nav class="shell"><a href="/" class="brand"><svg width="43" height="26" viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 23 16 2l9 13M10 23l10-14m-3 14L29 6l14 17M25 12l7 11"/></svg>Build with Ashish</a><a href="#guide">How to play</a></nav>
 <div class="shell intro">
-<div class="over">A short paragliding game</div>
+<div class="over">Paragliding &nbsp; / &nbsp; Kitfox flights</div>
 <h1>Where We<br><em>Land</em></h1>
 <p>Tomorrow the house belongs to someone else.<br> Tonight, fly home with your brother on the radio.</p>
-<div class="actions"><div class="desktop"><a class="btn" href="play/">Play free <svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h19m-8-8 8 8-8 8"/></svg></a></div>
-<a class="playpause" href="#trailer"><svg width="34" height="34" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg>Watch trailer · 0:40</a></div>
+<div class="actions"><div class="desktop"><a class="btn" href="play/">Play story <svg width="22" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10h19m-8-8 8 8-8 8"/></svg></a></div>
+<a class="btn ghost" href="play/#hangar">Fly a Kitfox ↗</a>
+<a class="playpause" href="#trailer"><svg width="34" height="34" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg>Story trailer · 0:40</a></div>
 </div>
-<div class="shell footline"><span>6 min &nbsp; · &nbsp; Single player &nbsp; · &nbsp; Desktop</span><a href="#guide">Flight guide ↓</a></div>
+<div class="shell footline"><span>Free &nbsp; · &nbsp; Phone &amp; desktop &nbsp; · &nbsp; 1 player</span><a href="#guide">Flight guide ↓</a></div>
 </header>
+<section class="shell" id="hangar" aria-labelledby="club-title">
+<div class="story"><div><div class="over">Valley Air Club &nbsp; / &nbsp; 05 aircraft</div><h2 id="club-title">The Kitfox <em>hangar.</em></h2></div>
+<div><p>Look down through the door at the lake. Follow the river back to the white landing marks. Try the same approach in five very different planes, then watch your touchdown from the grass.</p>
+<a class="watchlink" href="#clubfilm">▶ &nbsp; Watch the five planes in flight · 0:39</a></div></div>
+<div class="fleet" role="group" aria-label="Choose an aircraft">
+<button data-model="sti" aria-pressed="true" style="--paint:#f99a1b">STi</button>
+<button data-model="sport" aria-pressed="false" style="--paint:#dbe1df">Super Sport</button>
+<button data-model="speed" aria-pressed="false" style="--paint:#c93732">Speedster</button>
+<button data-model="classic" aria-pressed="false" style="--paint:#1a7d60">Classic IV</button>
+<button data-model="vixen" aria-pressed="false" style="--paint:#4382ca">Vixen</button>
+</div>
+<div class="showroom">
+<figure><img id="sample" width="1408" height="792" loading="lazy" src="media/sti.webp" alt="Marigold STi above the high valley"><button class="viewtoggle">See cockpit</button></figure>
+<div aria-live="polite"><div class="over" id="family">Series 7 &nbsp; / &nbsp; Marigold</div><h3 id="model">STi</h3>
+<p id="detail">Big tyres, a glass panel and a short ground roll. Take the school run for a gentle introduction to the valley.</p>
+<a id="fly" href="play/?plane=sti#hangar" class="btn">Fly the STi →</a></div>
+</div>
+<div class="movie"><div class="over">In the game &nbsp; / &nbsp; 39 seconds</div>
+<video id="clubfilm" aria-label="Five planes in the Kitfox hangar" controls playsinline preload="none" poster="media/flyby.webp"><source src="media/kitfox.mp4" type="video/mp4"><track kind="captions" label="English" srclang="en" src="media/kitfox.vtt"><a href="media/kitfox.mp4">Watch the flight preview</a></video></div>
+</section>
 <section class="shell" id="trailer" aria-labelledby="trailer-name">
-<div class="story"><div><div class="over">The trailer &nbsp; / &nbsp; 40 seconds</div><h2 id="trailer-name">One more <em>evening.</em></h2></div>
+<div class="story"><div><div class="over">The story &nbsp; / &nbsp; 40 seconds</div><h2 id="trailer-name">One more <em>evening.</em></h2></div>
 <p>Tara’s mum wants a picture of the walk home from school. From the air, can you find the red school, the footbridge and the blue roof? Down in the meadow, Dev has put the kettle on.</p></div>
 <video preload="none" poster="media/ridge.webp" controls playsinline aria-label="Where We Land trailer"><source src="media/trailer.mp4" type="video/mp4"><track kind="captions" label="English" srclang="en" src="media/trailer.vtt"> <a href="media/trailer.mp4">Watch the trailer</a></video>
 </section>
 <section class="shell" id="guide" aria-labelledby="guide-name">
 <div class="over">Flight guide</div><h2 id="guide-name">Your first <em>flight.</em></h2>
-<p>Play in desktop Chrome or Edge with a keyboard and hardware acceleration enabled. Headphones help you hear Dev over the wind.</p>
+<p>Play free in a modern phone or desktop browser with WebGL 2. Turn your phone sideways for a wider view. For offline play on supported phones, open the game and choose <strong>Settings → Keep offline</strong>. Use headphones to hear Dev over the wind.</p>
 <div class="guide">
-<div><h3>01 &nbsp; The ridge</h3><p>Turn on Flight assist before you begin for a guided route. Press <kbd>T</kbd> to walk to the wing, then <kbd>E</kbd> to clip in and launch.</p></div>
-<div><h3>02 &nbsp; The valley</h3><p>Steer with <kbd>A</kbd> and <kbd>D</kbd>. Press <kbd>E</kbd> when a landmark comes into view to take a photo. You can finish the trip even if you miss one.</p></div>
+<div><h3>01 &nbsp; Take off</h3><p>Pick a plane and route. Tap Daylight to change the light. Leave Assist on to see the whole trip or pick Landing practice to start on final approach.</p></div>
+<div><h3>02 &nbsp; Fly by hand</h3><p>Steering takes over from Assist. Pull the left stick down to climb and slide the right lever up for power. On a keyboard use <kbd>A</kbd> <kbd>D</kbd> to bank, <kbd>S</kbd> to climb, <kbd>W</kbd> to descend and <kbd>+</kbd> <kbd>−</kbd> for power.</p></div>
+<div><h3>03 &nbsp; Come back</h3><p>Keep the white marks in view. Aim for the green speed and level out just above the strip. Tap Assist or press <kbd>G</kbd> to hand control back. In Free flight, Final skips to the approach.</p></div>
+</div>
+<p><strong>Fly with Tara.</strong> On the school run, pause and choose <strong>Follow Tara</strong>. Her orange wing retraces your last completed paragliding flight, or a guided route on your first visit. Change camera to return to your plane.</p>
+<div class="links"><a href="play/#hangar" class="btn">Open hangar →</a><a href="#hangar">Compare the planes ↑</a></div>
+<div class="over">Paragliding &nbsp; / &nbsp; 6 minutes</div><h2>Fly <em>home.</em></h2>
+<div class="guide">
+<div><h3>01 &nbsp; The ridge</h3><p>Turn on Flight assist before you begin for a guided route. Tap <strong>To wing</strong> or press <kbd>T</kbd>. Tap the launch prompt or press <kbd>E</kbd> to clip in.</p></div>
+<div><h3>02 &nbsp; The valley</h3><p>Steer with the stick or <kbd>A</kbd> and <kbd>D</kbd>. Tap <strong>Take photo</strong> or press <kbd>E</kbd> when a landmark comes into view to take a photo. You can finish the trip even if you miss one.</p></div>
 <div><h3>03 &nbsp; The meadow</h3><p>After landing, follow the path to the white van. Stop to pet Moti along the way. Your photos shape what you can tell Dev.</p></div>
 </div>
-<div class="links"><a href="play/" class="btn">Play on desktop ↗</a><a href="field-guide.pdf">Read the field guide (PDF)</a><a href="play/index.html" download="Where We Land.html">Download offline game (30 MB)</a></div>
+<div class="links"><a href="play/" class="btn">Play the story →</a><a href="field-guide.pdf">Paragliding guide (PDF)</a><a href="play/index.html" download="Where We Land.html">Download for desktop (32 MB)</a></div>
 </section>
+<p style="font-size:14px;padding-bottom:32px">The aircraft use fictional paint schemes, equipment and handling. This game is for entertainment only.</p>
 </main>
 <footer class="shell"><a href="/">← Build with Ashish</a><a href="credits.txt">Game credits and licences</a></footer>
 <script>
-const trailer=document.querySelector('video');
-document.querySelector('.playpause').addEventListener('click',event=>{
- event.preventDefault();
- trailer.scrollIntoView({block:'center'});
- trailer.focus({preventScroll:true});
- trailer.play().catch(()=>{});
-});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)trailer.pause()});
+const trailer=document.querySelector('#trailer video'),film=document.querySelector('#clubfilm');
+for(const [link,v,other] of [['.playpause',trailer,film],['.watchlink',film,trailer]]){
+ document.querySelector(link).addEventListener('click',event=>{
+  event.preventDefault();
+  v.scrollIntoView({block:'center'});
+  v.focus({preventScroll:true});
+  v.play().catch(()=>{});
+ });
+ v.addEventListener('play',()=>other.pause());
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){trailer.pause();film.pause()}});
+const small=(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)&&Math.min(screen.width,screen.height)<900;
+const path=small?'play/phone/':'play/';
+if(small)for(const a of document.querySelectorAll('a[href^="play/"]:not([download])'))a.setAttribute('href',a.getAttribute('href').replace('play/',path));
+const models={
+ sti:['Series 7','Marigold',document.querySelector('#detail').textContent],
+ sport:['Series 7','Glacier','A steady turn and a hybrid panel with analogue backups. Follow the river past the footbridge and take the long way round the ridge.'],
+ speed:['Series 7','Firebird','The shortest wings in the hangar. Take the fast red Speedster through the lake gates and leave room to slow down on the way back.'],
+ classic:['Model IV-1200','Evergreen','A round engine cowling and a row of analogue instruments set in wood. Bank gently over the old school.'],
+ vixen:['Series 5','Cobalt','Spot the swept tail and the nosewheel. The Vixen sits level on the grass, giving you a clear view down the strip.']
+};
+let cabin=false;
+const sample=document.querySelector('#sample'),swap=document.querySelector('.viewtoggle');
+function choose(button){
+ const key=button.dataset.model,name=button.textContent;
+ const [series,paint,description]=models[key];
+ for(const b of document.querySelectorAll('.fleet button'))b.setAttribute('aria-pressed',String(b===button));
+ sample.src='media/'+(cabin?'panel-':'')+key+'.webp';
+ sample.alt=cabin?'View from the '+name+' cockpit':paint+' Kitfox '+name+' in flight';
+ document.querySelector('#family').textContent=series+'  /  '+paint;
+ document.querySelector('#model').textContent=name;
+ document.querySelector('#detail').textContent=description;
+ const fly=document.querySelector('#fly');
+ fly.textContent='Fly the '+name+' →';
+ fly.href=path+'?plane='+key+'#hangar';
+ swap.textContent=cabin?'See exterior':'See cockpit';
+}
+for(const button of document.querySelectorAll('.fleet button'))button.addEventListener('click',()=>choose(button));
+swap.addEventListener('click',()=>{cabin=!cabin;choose(document.querySelector('.fleet [aria-pressed="true"]'))});
 </script>
 </body>
 </html>
