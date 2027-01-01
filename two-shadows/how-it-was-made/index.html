@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Two Shadows was made | Build with Ashish</title>
+<meta name="description" content="Build notes: two animation studios in C++, endless characters and worlds from a number, a raag composer, and the same program running on a phone.">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Two Shadows was made">
+<meta property="og:description" content="Build notes: two animation studios in C++, endless characters and worlds from a number, a raag composer, and the same program running on a phone.">
+<meta property="og:image" content="https://buildwithashish.co.in/two-shadows/media/og.jpg">
+<meta property="og:url" content="https://buildwithashish.co.in/two-shadows/how-it-was-made/"><link rel="canonical" href="https://buildwithashish.co.in/two-shadows/how-it-was-made/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buildwithashish.co.in/two-shadows/media/og.jpg">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Long-form build notes: one readable column, night background, orange accents, mono labels. */
+:root{--night:#0E0E11;--card:#17171C;--line:#2A2A31;--fg:#F4F1EC;--muted:#8F8C85;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--fg);font:400 17px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--orange)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}.brand span{color:var(--orange)}
+.top a.back{font-size:14px;color:var(--muted);text-decoration:none}
+.label{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.03;letter-spacing:-.025em;font-weight:900;margin:14px 0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:900;margin:56px 0 12px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;margin:28px 0 6px}
+p{margin:0 0 16px}
+.lede{font-size:20px;line-height:1.55;color:var(--muted)}
+ul,ol{padding-left:22px;margin:0 0 16px}li{margin:6px 0}
+code{font:400 .88em "JetBrains Mono",ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.q{font:400 15px/1.6 "JetBrains Mono",ui-monospace,monospace;border-left:2px solid var(--orange);padding:4px 0 4px 16px;margin:0 0 18px;color:var(--fg)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.num span{font-size:13.5px;color:var(--muted)}
+.tw{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card)}
+tr:last-child td{border-bottom:0}
+figure{margin:24px 0}figure img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--muted)}.note b{color:var(--fg)}
+.cta{display:inline-block;background:var(--orange);color:#1f0e03;font-weight:700;padding:15px 22px;border-radius:12px;text-decoration:none;margin:8px 10px 0 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}footer a{color:var(--muted)}
+</style>
+<div class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/media/symbol.svg" alt="">Build with <span>Ashish</span></a><a class="back" href="../">← Two Shadows</a></div>
+<main>
+<div class="label">Build notes · 1 January 2027</div>
+<h1>How Two Shadows was made</h1>
+<p class="lede">Two animation studios written in C++, one Japanese and one Indian. Each invents its characters, grows its worlds and composes its music. This is how they work, what went wrong, and how the same program ended up running on a phone.</p>
+
+<div class="nums">
+  <div class="num"><b>3,000</b><span>dense lines of C++ and page code, about 670 KB</span></div>
+  <div class="num"><b>0</b><span>image models, samples or stock clips</span></div>
+  <div class="num"><b>9 + 9</b><span>worlds made by hand, the rest grown from a number</span></div>
+  <div class="num"><b>16</b><span>raags, with 6 taals</span></div>
+  <div class="num"><b>1.6 MB</b><span>to open one studio in a browser</span></div>
+</div>
+
+<h2>1. One film became a film maker</h2>
+<p class="q">yeah id want you to rather make a software which is able to generate these things on its own everytime a new thing as beautiful as these or even better just by choosing some options etc</p>
+<p>It began with a style I liked, neko kage's TOKYO NOIR: a lone figure walking through a city to koto and hip-hop beats. The first build rendered one film. Then I asked for a command that would make a new film each time, and after that for a proper app with options.</p>
+<p>Everything you see is drawn by the program. It builds 3D shapes, shades them in flat tones, inks the outlines and adds paper grain. Cloth, hair and tassels are simulated, so a scarf reacts to the walk and the wind. Nothing is drawn by an image model.</p>
+
+<h2>2. A character is a number</h2>
+<p class="q">I want you to create unlimited characters now using c++ - write an algorithm for that and update my software</p>
+<p>One number is unfolded into a set of choices: the head, the hat, the cut of the clothes, the pattern, what the hands hold, what is on the back, the colours and the name. The choices are not independent. A drummer needs free hands, a wide hat rules out a tall headdress, and a skirt needs more room at the knee than trousers.</p>
+
+<h2>3. India was not a repaint</h2>
+<p class="q">okay i want you to now create a similar thing but for india with indian characters, indian music</p>
+<p>Three parts had to be written again.</p>
+<h3>People and cloth</h3>
+<p>Human faces instead of masks, plus saris, lehengas, kurtas, dupattas and several kinds of turban. The first saris rode up over the front knee with each step. They needed a wider hem and seams that hold the front closed.</p>
+<h3>Lettering</h3>
+<p>Hindi letters join and change shape inside a word, and the engine could only place one letter after another. So every word it uses is shaped once beforehand and stored as a single drawing.</p>
+<h3>Music</h3>
+<p>The composer knows 16 raags: the notes allowed on the way up, the notes allowed on the way down, the two notes to lean on, and short phrases that identify the raag. It picks one to suit the hour and weather of the first world. Sitar, tabla, tanpura, bansuri and the rest are synthesised.</p>
+<div class="note"><b>The bug worth telling.</b> In the first songs the melody had slipped two semitones away from the drone, because it counted from C instead of from Sa. It did not crash and the picture looked perfect. It only showed up when a test measured how many notes belonged to the raag. After the fix, all 16 measured between 97.6% and 99.8%.</div>
+<figure><img src="../media/people.jpg" alt="Twelve generated Indian characters in profile" loading="lazy"><figcaption>Twelve numbers, twelve people.</figcaption></figure>
+
+<h2>4. A world is a number too</h2>
+<p class="q">also i need a lot more worlds even if procedural is possible</p>
+<p>A world is built in layers, from back to front: sky and sun, far country, ground, what lines the road, trees, things overhead, weather and passers-by. About half also get something that should not be there, such as floating islands, a Noh mask the size of a hill or a shoal of fish in the air.</p>
+<p>Rules keep it believable. A wet street gets rain. Snow gets cedars and a mountain. Mount Fuji usually gets open ground in front of it, because the first version kept hiding it behind houses.</p>
+<figure><img src="../media/fuji.jpg" alt="Mount Fuji at night with wind chimes and a fox wedding" loading="lazy"><figcaption>World 39 in the Japanese studio.</figcaption></figure>
+
+<h2>5. Onto the phone</h2>
+<p class="q">Can i make this run on my phone? And create videos?</p>
+<p>The C++ is compiled to WebAssembly, which a browser can run directly. In testing it ran at roughly three quarters of the speed of the normal program. Four changes made it fit a phone.</p>
+<div class="tw"><table>
+<tr><th>Problem</th><th>What changed</th></tr>
+<tr><td>A phone has less memory</td><td>Textures are kept at half size, a quarter of the memory. One copy of the engine paints them and hands them to the others.</td></tr>
+<tr><td>One copy draws too slowly</td><td>Two or more copies run side by side. The film is split at its cuts, each copy draws different shots, and the pieces are joined at the end.</td></tr>
+<tr><td>Jagged lines</td><td>The desktop version draws four times the pixels. The phone version blends the stair-steps along each edge instead.</td></tr>
+<tr><td>No video encoder in the program</td><td>The browser's own encoder writes H.264, and the page packs picture and sound into an MP4.</td></tr>
+</table></div>
+<figure><img src="../media/phone.jpg" alt="The studio on a phone, drawing a film" loading="lazy" style="max-width:320px;margin:0 auto"><figcaption style="text-align:center">Each block in the bar is one stretch of the film.</figcaption></figure>
+<div class="note"><b>Another quiet bug.</b> In the browser, some river scenes came out with a black rectangle. A few dozen pixels of sun glint had no valid colour. The desktop build happened to ignore them, and in the browser the glow effect spread them across half the picture. Now a broken pixel takes its neighbour's colour.</div>
+
+<h2>6. What was checked, and what was not</h2>
+<ul>
+  <li><b>Checked:</b> full films from both desktop studios, with every jump landing on a cut and the ending meeting the beginning.</li>
+  <li><b>Checked:</b> 150 random Japanese worlds on the desktop, then 80 worlds across both studios in the browser. No crashes and no broken pictures.</li>
+  <li><b>Checked:</b> a complete 19-second vertical film made inside Chrome at phone size, with sound.</li>
+  <li><b>Not checked yet:</b> a range of real phones. The first testers are you.</li>
+  <li><b>Not checked by ear in the build:</b> Claude can measure a song but cannot hear it. Judge the music yourself.</li>
+</ul>
+
+<h2>Try it</h2>
+<p>Open the studio, press Surprise me a few times, then make a film. Copy the link if you want someone else to get exactly the same one.</p>
+<a class="cta" href="../studio/">Open the studio →</a>
+</main>
+<footer><span>© 2027 Ashish</span><a href="/">Home</a><a href="../">Two Shadows</a><a href="https://www.instagram.com/buildwithashish.ai/">Instagram</a></footer>
+</div>
+</body>
+</html>
