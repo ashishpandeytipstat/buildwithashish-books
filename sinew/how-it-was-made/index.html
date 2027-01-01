@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Sinew was made | Build with Ashish</title>
+<meta name="description" content="The build notes for Sinew: a person in the browser whose skin, muscles, bones, clothes and movement are worked out live in C++. How it works, how any character is made, what the tests caught and what is not done.">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Sinew was made">
+<meta property="og:description" content="A person worked out live in C++: how it moves, how any character is made, what the tests caught and what is not done.">
+<meta property="og:image" content="https://buildwithashish.co.in/sinew/media/og.jpg">
+<meta property="og:url" content="https://buildwithashish.co.in/sinew/how-it-was-made/"><link rel="canonical" href="https://buildwithashish.co.in/sinew/how-it-was-made/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Long-form build notes: one readable column, night background, orange accents, mono labels. */
+:root{--night:#0E0E11;--card:#17171C;--line:#2A2A31;--fg:#F4F1EC;--muted:#8F8C85;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--fg);font:400 17px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--orange)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}.brand span{color:var(--orange)}
+.top a.back{font-size:14px;color:var(--muted);text-decoration:none}
+.label{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.03;letter-spacing:-.025em;font-weight:900;margin:14px 0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:900;margin:56px 0 12px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;margin:28px 0 6px}
+p{margin:0 0 16px}
+.lede{font-size:20px;line-height:1.55;color:var(--muted)}
+ul,ol{padding-left:22px;margin:0 0 16px}li{margin:6px 0}
+code{font:400 .88em "JetBrains Mono",ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.q{font:400 15px/1.6 "JetBrains Mono",ui-monospace,monospace;border-left:2px solid var(--orange);padding:4px 0 4px 16px;margin:0 0 18px;color:var(--fg)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.num b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.num span{font-size:13.5px;color:var(--muted)}
+.tw{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card)}
+tr:last-child td{border-bottom:0}
+figure{margin:24px 0}figure img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--muted)}.note b{color:var(--fg)}
+.cta{display:inline-block;background:var(--orange);color:#1f0e03;font-weight:700;padding:15px 22px;border-radius:12px;text-decoration:none;margin:8px 10px 0 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}footer a{color:var(--muted)}
+</style>
+<div class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/media/symbol.svg" alt="">Build with <span>Ashish</span></a><a class="back" href="../">← Sinew</a></div>
+<main>
+<div class="label">Build notes · 1 January 2027</div>
+<h1>How Sinew was made</h1>
+<p class="lede">Sinew shows a person who walks, runs and exercises, and lets you see the skin, the muscles or the bones while they do it. It runs in a browser tab and is written in C++ without a game engine. These are the notes: how it works, how it makes any character, what the tests caught and what is not done.</p>
+
+<div class="nums">
+  <div class="num"><b>6.2 MB</b><span>the whole page, people included</span></div>
+  <div class="num"><b>60</b><span>physics steps every second</span></div>
+  <div class="num"><b>13,700</b><span>lines of our own source</span></div>
+  <div class="num"><b>155</b><span>body and face shapes to mix from</span></div>
+  <div class="num"><b>61</b><span>different people in the test</span></div>
+</div>
+
+<h2>1. Where it started</h2>
+<p>I saw <a href="https://human-in-motion.ai/">Human in Motion</a> by @eichiyorozu: one woman in a browser, moving with a realism I had not seen on a web page. I asked Claude to study it, explain how it works, and build our own in C++.</p>
+<p class="q">Recreate this in C++, reverse engineer the whole thing and tell me how it works.</p>
+<p>The study gave the list of what matters. The movement obeys physics, so weight reads as weight. Feet never slide. Changes between moves match speed as well as position. Something soft is always moving a little. And the light is treated like photography.</p>
+<p>The site's terms do not allow copying its code, body, clothes, hair or movement, so none of that is in Sinew. Everything was written from scratch, with a different person and open anatomy data.</p>
+
+<h2>2. Movement that could really happen</h2>
+<p>Each exercise starts as a score: when, which pose, where the feet are. That is only the intention. A body stays up only if the floor can push it the way it moves, and this can be written as one equation for every picture of the movement, each tied to its neighbours. Solving them together moves the hips to where the weight has to be. So she shifts her weight before she lifts a foot and leans against her own arms, and nobody had to animate it.</p>
+<p>Walking, running and every change between them are solved as one long take and cut afterwards. That is why the pieces fit. All of it takes about a fifth of a second when the program starts.</p>
+
+<h2>3. Muscles that do the work</h2>
+<figure><img src="../media/curl.jpg" width="800" height="900" alt="A very muscular man curling two 10 kg dumbbells, shown with his muscles and bones inside a glass body" loading="lazy"><figcaption>Titan with 10 kg in each hand. The colour runs from dark red to yellow with effort.</figcaption></figure>
+<p>From the movement of each body part the program works out the turning force at every joint. Then it shares that force among the muscles that cross the joint, with the least total effort. There are 124 lines of pull on each side, and their leverage changes with the pose. Curling 1, 5 and 10 kg takes the biceps to about 7, 23 and 44 percent of its strength. Running puts 2 to 2.5 times the body's weight on the floor.</p>
+
+<h2>4. Skin, cloth and hair</h2>
+<p>The skin follows the skeleton and is repaired where simple bending goes wrong, at elbows, knees, hips and shoulders. Soft tissue swings on the bones and settles. Top and shorts are real cloth, solved several times per step, and they stay outside the skin. The ponytail is a chain of its own.</p>
+
+<h2>5. Then: any character</h2>
+<p class="q">I want to be able to create any character here.</p>
+<p>This was harder than the first version. A new person is not a new costume. It is a new body, and everything hangs on it. The program mixes the outline from 155 shapes, then does it a second time without most of the fat. Bones and muscles follow the lean body, and what lies between the two is fat: it hides the muscles, swings, and weighs less than they do. From that come new masses, a new strength, clothes that fit and hair that grows from the new head. Then the movement is solved again for that body.</p>
+<p>The result is an ordinary data file to the rest of the program, which does not know that it is showing somebody new. That is why a made person walks, balances and works their muscles without a single special case.</p>
+
+<h2>6. What the tests caught</h2>
+<p>A program makes 61 people, puts each of them through the moves and measures: feet, palms, force on the floor, muscles under the skin, clothes outside it. The first run found something wrong with 28 of 41 people. Some of that was the test itself. The rest was real:</p>
+<div class="tw"><table>
+<tr><th>What was wrong</th><th>Why</th><th>Repair</th></tr>
+<tr><td>Palms up to 6 cm under the floor in a push-up</td><td>The stance used her leg length for everybody</td><td>Lengths come from the person's own legs</td></tr>
+<tr><td>Straps cutting through big shoulders</td><td>Cloth followed the nearest skin, which had moved</td><td>Straps climb from the skin they always covered</td></tr>
+<tr><td>Holes at the hip crease of the shorts</td><td>Cloth followed the skin into every fold</td><td>Fabric now goes straight across</td></tr>
+<tr><td>Thin lines through every button in some browsers</td><td>A division by zero on the centre line of each box</td><td>Nothing divides without a lower limit</td></tr>
+<tr><td>One end of the skipping rope missing</td><td>A power of a tiny negative number</td><td>It is kept at zero or above</td></tr>
+</table></div>
+<p>After the repairs: 61 people, no problem found.</p>
+
+<h2>7. What is not done</h2>
+<ul>
+  <li><b>Only adults.</b> No children, animals or creatures, and everybody is always dressed.</li>
+  <li><b>A small wardrobe.</b> Five haircuts and two tops with shorts so far.</li>
+  <li><b>Very heavy people</b> hover a little when they lie on the floor.</li>
+  <li><b>Pushing people over</b> works in the Windows version only. There they catch their balance or fall, and get up again.</li>
+  <li><b>Phones.</b> It was tried at phone size on a computer, not on many real phones.</li>
+</ul>
+<div class="note"><b>Who did what.</b> The idea, the direction and the choices are mine. Claude wrote the program and the tests. The balance and falls in the Windows version were added with ChatGPT Codex, using the open-source Openphoria controller.</div>
+
+<h2 id="credits">8. Credits</h2>
+<ul>
+  <li><b>Idea and reference:</b> <a href="https://human-in-motion.ai/">Human in Motion</a> by @eichiyorozu. Sinew is independent and contains none of its code, 3D body, clothes, hair, pictures or movement data.</li>
+  <li><b>Muscle and bone shapes:</b> <a href="https://github.com/Charleeh/ecorche">Écorché</a>, based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. They were bent, thinned and regrouped for Sinew. The changed shapes are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+  <li><b>Body, face and skeleton shapes:</b> <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a>, CC0.</li>
+  <li><b>Muscle strengths and lines of pull, as a guide:</b> OpenSim Gait2392 by Delp, Loan, Hoy, Zajac, Topp, Rosen, Thelen, Anderson and Seth, CC BY 3.0; Holzbaur, Murray and Delp, 2005.</li>
+  <li><b>Interface type:</b> cut down from IBM Plex Sans, © IBM Corp., SIL OFL 1.1. <b>Images and fonts:</b> stb by Sean Barrett. <b>Sound:</b> miniaudio by David Reid.</li>
+</ul>
+<p><a class="cta" href="../play/">Open Sinew, free →</a></p>
+</main>
+<footer><span>© 2027 Ashish</span><a href="/">Home</a><a href="../">Sinew</a><a href="https://www.instagram.com/buildwithashish.ai/">Instagram</a></footer>
+</div>
+</body>
+</html>
