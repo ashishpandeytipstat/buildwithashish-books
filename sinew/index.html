@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sinew: make any person and watch them move | Build with Ashish</title>
+<meta name="description" content="A Build with Ashish episode. Make any adult with sliders, then watch them walk, run and exercise in your browser, with skin, working muscles or bones. Written in C++ without a game engine. Free.">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sinew: make any person and watch them move">
+<meta property="og:description" content="Pick a person, change the body, face and clothes, and see the skin, the muscles or the bones at work. Free, in the browser.">
+<meta property="og:image" content="https://buildwithashish.co.in/sinew/media/og.jpg">
+<meta property="og:url" content="https://buildwithashish.co.in/sinew/"><link rel="canonical" href="https://buildwithashish.co.in/sinew/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buildwithashish.co.in/sinew/media/og.jpg">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Episode page. Night and orange from the home page; the picture of five runners runs from edge to edge and melts into the page. */
+:root{--night:#0E0E11;--card:#17171C;--line:#2A2A31;--fg:#F4F1EC;--muted:#9A968E;--orange:#FF8A3D;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night);scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--fg);font:400 17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--orange)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(37px,6vw,74px);line-height:1}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.04}
+h3{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.label{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.brand img{width:30px;height:30px}.brand span{color:var(--orange)}
+.top nav{display:flex;gap:20px;font-size:14px}.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--fg)}
+.head{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px 56px;align-items:end;padding-top:34px}
+.head h1{margin-top:16px}
+.sub{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#cfcbc3;max-width:42ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{background:var(--orange);color:#1f0e03;font-weight:700;font-size:17px;line-height:1.2;padding:17px 24px;border-radius:12px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:#ff9d5a;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px #3a3a43}.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--orange);background:transparent}
+.band{display:block;margin-top:18px;max-width:1900px;margin-inline:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 7% 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 7% 93%,transparent);mask-composite:intersect}
+.band img{display:block;width:100%;height:auto}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:6px 74px;font-size:15px;color:var(--muted)}.facts b{color:var(--fg);font-weight:600}
+section{padding-block:76px;border-top:1px solid var(--line)}
+.lead{color:#b9b5ad;max-width:58ch;margin-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 56px;align-items:center}
+.two.flip{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.pic{border-radius:20px;overflow:hidden;background:#15161a}.pic img{display:block;width:100%;height:auto}
+.wide{margin-top:34px}
+.text{margin-top:24px;background:var(--card);border-radius:16px;padding:20px 22px;font:400 14px/1.75 "JetBrains Mono",ui-monospace,monospace;color:#cfcbc3;columns:2;column-gap:28px}
+.text b{color:var(--orange);font-weight:500}
+.views{position:relative;border-radius:20px;overflow:hidden;background:#121417;aspect-ratio:1}
+.views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.views img.on{opacity:1}
+.pick{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--card);margin-top:26px}
+.pick button{font:600 16px/1 Inter,sans-serif;color:var(--muted);background:none;border:0;border-radius:999px;padding:14px 20px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--fg);color:#17171c}
+.say{min-height:5.2em}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:40px}
+.steps p{color:#b9b5ad;font-size:16px;margin-top:8px}
+.steps div{border-top:3px solid var(--orange);padding-top:18px}
+.talk{columns:2;column-gap:56px;margin-top:30px;color:#b9b5ad}.talk p{break-inside:avoid;margin-bottom:18px}.talk b{color:var(--fg);font-weight:600}
+.end{text-align:center}.end .row{justify-content:center}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:var(--muted)}
+@media (max-width:860px){.head,.two,.two.flip{grid-template-columns:minmax(0,1fr)}.head{padding-top:14px}.steps{grid-template-columns:minmax(0,1fr)}.talk{columns:1}.top nav a:not(.keep){display:none}section{padding-block:56px}.facts{padding-bottom:56px}.flip .pic,.flip .views{order:2}}
+@media (max-width:420px){.text{columns:1}.btn{flex:1 1 100%;text-align:center}.pick button{padding:14px 15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<div class="wrap">
+<div class="top"><a class="brand" href="/"><img src="/media/symbol.svg" alt="">Build with <span>Ashish</span></a><nav><a href="#anyone">Anyone</a><a href="#under">Under the skin</a><a href="how-it-was-made/">How it was made</a><a class="keep" href="play/">Open</a></nav></div>
+<div class="head">
+  <div>
+    <div class="label">Episode · Sinew</div>
+    <h1>Make any person.<br>Watch them move.</h1>
+  </div>
+  <div>
+    <p class="sub">Sinew is a person in your browser, worked out live. Change the body, the face and the clothes, then look under the skin while they walk, run and lift.</p>
+    <div class="row"><a class="btn" href="play/">Open Sinew, free →</a><a class="btn ghost" href="how-it-was-made/">How it was made</a></div>
+  </div>
+</div>
+</div>
+<a class="band" href="play/"><picture><source media="(max-width:640px)" srcset="media/hero_m.jpg"><img src="media/hero.jpg" srcset="media/hero_s.jpg 1100w, media/hero.jpg 2200w" sizes="100vw" width="2200" height="940" alt="Five people of different sizes running side by side, shown with their working muscles glowing from red to yellow"></picture></a>
+<div class="wrap">
+<div class="facts"><span><b>Free</b>, nothing to install</span><span><b>Phone and desktop</b></span><span><b>6 MB</b>, one page</span><span><b>C++</b>, no game engine</span></div>
+
+<main>
+<section id="anyone">
+  <h2>Anyone you can think of.</h2>
+  <p class="lead">Start from a ready-made person or press Surprise me. Then go from woman to man, from 20 to 80 years, from slight to enormous. There are 19 sliders for the body and 34 for the face, and skin, hair, beard, eyes and clothes to choose.</p>
+  <a class="pic wide" href="play/" style="display:block"><img src="media/people.jpg" width="1600" height="853" loading="lazy" alt="Twelve different people made in Sinew: women and men of different ages, heights, weights and skin tones"></a>
+  <div class="two" style="margin-top:44px">
+    <div><h3>A person is a page of text</h3><p class="lead" style="margin-top:8px">Keep the people you like, or press Copy and send somebody as a few lines. Paste them in, and there they stand, with their own weight, strength and step.</p></div>
+    <div class="text"><b>Name</b> Arjun<br><b>Man</b> 1<br><b>Age</b> 29<br><b>Height</b> 1.77<br><b>Muscle</b> 0.9<br><b>Weight</b> 0.58<br><b>Skin tone</b> 0.47<br><b>Hair style</b> 1<br><b>Beard</b> 0.36<br><b>Jaw width</b> 0.25</div>
+  </div>
+</section>
+
+<section id="under">
+  <div class="two flip">
+    <div class="views" id="views"><img src="media/skin.jpg" alt="A man in a deep squat with his arms held out, seen normally" loading="lazy"><img class="on" src="media/muscles.jpg" alt="The same squat with the muscles visible; the thighs glow yellow from effort" loading="lazy"><img src="media/bones.jpg" alt="The same squat with only the bones visible inside a glass body" loading="lazy"></div>
+    <div>
+      <h2>Look under the skin.</h2>
+      <div class="pick" id="pick" role="group" aria-label="What to show"><button aria-pressed="false">Skin</button><button aria-pressed="true">Muscles</button><button aria-pressed="false">Bones</button></div>
+      <p class="lead say" id="say"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Nothing is a recording.</h2>
+  <p class="lead">There is no motion capture in it. Every walk, squat and push-up is solved on your device, for the body you made.</p>
+  <div class="steps">
+    <div><h3>A plan</h3><p>Each exercise starts as a short score: a few key poses, where the feet stand and how the weight is shared.</p></div>
+    <div><h3>Physics</h3><p>The program moves the hips until the floor could really push the body that way. So people shift their weight before they lift a foot.</p></div>
+    <div><h3>Your person</h3><p>A new body is solved again in a moment. Long legs take longer steps, and a heavy or old person moves with more care.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Straight talk</h2>
+  <div class="talk">
+    <p><b>Adults only, always dressed.</b> There are no children, animals or creatures in it.</p>
+    <p><b>Tested by programs.</b> They measured 61 different people in every move. It has not been tried on many kinds of phone. If yours struggles, tell me.</p>
+    <p><b>Faces look best from a step back.</b> Close up you can see that they are computed.</p>
+    <p><b>It is not medical software.</b> The muscle effort comes from published models and is a good guess for the body on screen, not a measurement of yours.</p>
+    <p><b>Credit where due.</b> The idea comes from <a href="https://human-in-motion.ai/">Human in Motion</a> by @eichiyorozu. Sinew was written from scratch and contains none of its code, body or movement.</p>
+    <p><b>Open anatomy.</b> Muscles and bones come from BodyParts3D, Z-Anatomy and Écorché (CC BY-SA 4.0), body shapes from MakeHuman (CC0). <a href="how-it-was-made/#credits">All credits</a>.</p>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Who will you make?</h2>
+  <div class="row"><a class="btn" href="play/">Open Sinew, free →</a></div>
+</section>
+</main>
+<footer><span>© 2027 Ashish</span><a href="/">Home</a><a href="how-it-was-made/">How it was made</a><a href="https://www.instagram.com/buildwithashish.ai/">Instagram</a></footer>
+</div>
+<script>
+{
+  const words = ['The skin bends with the joints, soft parts swing a little, and the clothes are real cloth that hangs, folds and lags behind.',
+    'Muscles glow from red to yellow with the effort they make. Curl 1, 5 and 10 kg, and the biceps works at about 7, 23 and 44 percent of its strength.',
+    'The kneecap slides, the shoulder blade glides over the ribs, and the whole spine shares a bend.'];
+  const b = [...document.querySelectorAll('#pick button')], i = [...document.querySelectorAll('#views img')], say = document.getElementById('say');
+  const show = n => { b.forEach((e, k) => e.setAttribute('aria-pressed', k === n)); i.forEach((e, k) => e.classList.toggle('on', k === n)); say.textContent = words[n]; };
+  b.forEach((e, k) => e.addEventListener('click', () => show(k)));
+  show(1);
+}
+</script>
+</body>
+</html>
