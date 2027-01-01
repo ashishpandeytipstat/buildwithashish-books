@@ -55,6 +55,7 @@ p{margin:0}
 .vctl{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .vctl button{font:500 13px/1 "JetBrains Mono",monospace;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
 .vctl button[aria-pressed=true]{color:#1f0e03;background:var(--orange);border-color:var(--orange)}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),340px));justify-content:center;gap:40px;margin-top:32px}.reels video{width:100%;aspect-ratio:9/16;border-radius:24px;border:1px solid var(--line);background:#000;display:block}.reels h3{text-align:center;margin:0 0 14px}
 section{padding-block:64px;border-top:1px solid var(--line)}
 .lead{color:var(--muted);max-width:60ch;margin-top:14px;font-size:17px}
 .parks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
@@ -78,7 +79,7 @@ footer a{color:var(--muted)}
 @media (max-width:820px){.withphone{grid-template-columns:1fr;gap:30px}.withphone img{max-width:270px;margin:0 auto}}
 </style>
 <div class="wrap">
-<div class="top"><a class="brand" href="/"><img src="/media/symbol.svg" alt="">Build with <span>Ashish</span></a><nav><a href="#films">Films</a><a href="#phone">On your phone</a><a href="#how">How it was made</a><a class="keep" href="studio/">Open the studio</a></nav></div>
+<div class="top"><a class="brand" href="/"><img src="/media/symbol.svg" alt="">Build with <span>Ashish</span></a><nav><a href="#episodes">Episodes</a><a href="#films">Films</a><a href="#phone">On your phone</a><a href="#how">How it was made</a><a class="keep" href="studio/">Open the studio</a></nav></div>
 
 <main>
 <div class="hero">
@@ -95,6 +96,16 @@ footer a{color:var(--muted)}
     <p class="cap">Shirobi at the Glass Pagoda, Ragini on Holi morning.</p>
   </div>
 </div>
+
+<section id="episodes">
+  <div class="label">The episodes</div>
+  <h2>Watch how they came about.</h2>
+  <p class="lead">One short episode for each studio, in English and Hindi. The pictures and the music are made by the studios.</p>
+  <div class="reels">
+    <div><h3>Kage · Japan</h3><video controls playsinline preload="none" poster="media/kage_poster_en.jpg" src="media/kage_reel_en.mp4" aria-label="Build with Ashish episode about Kage Studio"></video><div class="vctl" data-reel="kage"></div></div>
+    <div><h3>Chhaya · India</h3><video controls playsinline preload="none" poster="media/chhaya_poster_en.jpg" src="media/chhaya_reel_en.mp4" aria-label="Build with Ashish episode about Chhaya Studio"></video><div class="vctl" data-reel="chhaya"></div></div>
+  </div>
+</section>
 
 <section id="films">
   <div class="label">The films</div>
@@ -161,5 +172,12 @@ footer a{color:var(--muted)}
 </main>
 <footer><span>© 2027 Ashish</span><a href="/">Home</a><a href="studio/">Studio</a><a href="how-it-was-made/">How it was made</a><a href="https://www.instagram.com/buildwithashish.ai/">Instagram</a></footer>
 </div>
+<script>
+// Language buttons under each episode. The page keeps one video playing at a time.
+document.querySelectorAll('.vctl[data-reel]').forEach(c => { const v = c.parentElement.querySelector('video'), n = c.dataset.reel;
+  [['en', 'English'], ['hi', 'हिन्दी']].forEach(([l, name], i) => { const b = document.createElement('button'); b.textContent = name; b.lang = l; b.setAttribute('aria-pressed', i === 0);
+    b.onclick = () => { v.pause(); v.poster = `media/${n}_poster_${l}.jpg`; v.src = `media/${n}_reel_${l}.mp4`; v.load(); c.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }; c.appendChild(b); }); });
+document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); })));
+</script>
 </body>
 </html>
