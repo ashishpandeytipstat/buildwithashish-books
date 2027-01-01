@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two Shadows: make an animated music film on your phone | Build with Ashish</title>
+<meta name="description" content="Pick a character, four worlds and a light. Your own phone draws the film and writes the song, in C++ running in the browser. Free, nothing is uploaded.">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Two Shadows"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website"><meta property="og:title" content="Two Shadows: make an animated music film on your phone"><meta property="og:description" content="Your phone draws the film and writes the song. Free, in the browser."><meta property="og:image" content="https://buildwithashish.co.in/two-shadows/media/og.jpg"><meta property="og:url" content="https://buildwithashish.co.in/two-shadows/studio/"><link rel="canonical" href="https://buildwithashish.co.in/two-shadows/studio/"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Ja;src:url(ja.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hi;src:url(hi.woff2) format("woff2");font-display:swap}
+:root{--night:#0E0E11;--card:#17171C;--line:#2C2C34;--fg:#F4F1EC;--muted:#A19D95;--hot:#e8402a;--on:#fff;--tint:#2a1614;color-scheme:dark}
+body[data-e=c]{--hot:#ffb300;--on:#2a1300;--tint:#2b2010}
+[hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--fg);font:400 16px/1.5 -apple-system,Inter,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+button,select{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px}
+header a{color:var(--muted);text-decoration:none;font-size:14px;padding:10px 0}
+h1{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.lands{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.land{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:60px;padding:8px 14px;text-align:left;font-weight:600}
+.land i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:400 40px/1 Ja,serif;color:#6b6770}.land[data-to=c] i{font:400 30px/1.3 Hi,serif}
+.land[aria-pressed=true]{border-color:var(--hot);background:var(--tint)}.land[aria-pressed=true] i{color:var(--hot)}
+main{display:grid;gap:22px}
+#stage{position:relative;width:min(100%,calc(58vh*9/16));max-height:none;margin:0 auto;border-radius:16px;overflow:hidden;background:#08080a;aspect-ratio:9/16}
+#stage[data-wide=true]{width:100%}
+#big{width:100%;height:100%;display:block;transition:opacity .25s}#stage.dim #big{opacity:.45}
+#note{position:absolute;inset:auto 0 0;padding:14px 16px;background:rgba(8,8,10,.86)}#note[hidden]{display:none}
+#note b{font-weight:500;font-size:14px;display:block;margin-bottom:8px}#note span{display:block;height:4px;border-radius:4px;background:#2b2b33;overflow:hidden}#note i{display:block;height:100%;background:var(--hot);transform-origin:left;transition:transform .3s}
+#thumbs{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.th{border:2px solid transparent;border-radius:10px;padding:0;background:#08080a;overflow:hidden;width:52px;aspect-ratio:9/16;flex:none}#thumbs[data-wide=true] .th{width:calc(25% - 6px);aspect-ratio:16/9}
+.th canvas{width:100%;height:100%;display:block}.th[aria-pressed=true]{border-color:var(--hot)}
+.who{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#who{font:400 34px/1 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:0;overflow-wrap:anywhere}#whoNo,#line,#guess{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+section{border-top:1px solid var(--line);padding-top:16px}section h2{font-size:16px;font-weight:650;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.ghost,select{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--hot);background:var(--tint)}
+.chip.sw{display:inline-flex;align-items:center;gap:9px}.chip.sw i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:8px}.place{min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:11px;text-align:left;padding:8px 12px;font-size:15px;line-height:1.25;display:flex;gap:10px;align-items:center}.place small{font-size:14px;color:var(--hot);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two label{font-size:14px;color:var(--muted);display:grid;gap:6px}select{width:100%;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a19d95 50%),linear-gradient(-45deg,transparent 50%,#a19d95 50%);background-size:6px 6px;background-position:calc(100% - 19px) 50%,calc(100% - 13px) 50%;background-repeat:no-repeat}
+.sub{margin:16px 0 8px;font-size:14px;color:var(--muted)}
+footer{position:fixed;inset:auto 0 0;z-index:5;background:rgba(14,14,17,.97);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.main{min-height:56px;border:0;border-radius:13px;font-weight:700;font-size:17px}#make{background:var(--hot);color:var(--on)}#surprise{background:#2b2b34}
+#prog{display:none;grid-column:1/-1}#said{font-size:14px;margin:0 0 8px;font-variant-numeric:tabular-nums}#bar{display:flex;gap:3px;height:8px}#bar i{flex:1 1 0;background:#2b2b34;border-radius:3px;overflow:hidden}#bar b{display:block;height:100%;background:var(--hot);transform:scaleX(0);transform-origin:left}
+.making #prog{display:block}.making #surprise{display:none}.making #make{grid-column:1/-1;background:#2b2b34;color:var(--fg)}.making .form{opacity:.4;pointer-events:none}
+#oops{background:#3a1416;border:1px solid #7d2c30;border-radius:12px;padding:12px 14px;margin:0 0 14px}#oops[hidden]{display:none}
+.film{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}.film video{width:100%;max-height:62vh;border-radius:10px;background:#000;display:block}.film h3{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0 0 6px;text-transform:uppercase}.film p{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.go{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--hot);color:var(--on);font-weight:700}
+dialog{width:min(100vw,1000px);max-width:none;height:100dvh;max-height:none;margin:0 auto;border:0;padding:0 max(14px,env(safe-area-inset-left,0px)) 30px;background:var(--night);color:var(--fg);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#08080a}
+.head{position:sticky;top:0;z-index:2;background:var(--night);display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:calc(12px + env(safe-area-inset-top,0px)) 0 12px}.head h2{flex:1 1 100%;margin:0;font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.tile{position:relative;border-radius:12px;overflow:hidden;background:var(--card)}.tile>button:first-child{display:block;width:100%;border:0;padding:0;background:none;text-align:left}.tile canvas{width:100%;aspect-ratio:3/4;display:block;opacity:0;transition:opacity .3s}.tile.on canvas{opacity:1}.tile span{display:block;padding:7px 9px 9px;font-size:13px;line-height:1.25;min-height:42px}
+.star{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:rgba(255,255,255,.55);font-size:20px;text-shadow:0 1px 4px #000}.star[aria-pressed=true]{color:#ffd23e}
+.tip{color:var(--muted);font-size:14px;margin:0}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}.look{position:sticky;top:16px}#stage{width:min(100%,calc((100vh - 345px)*9/16))}.film{grid-template-columns:1fr 240px}#grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-e="k">
+<div class="wrap">
+<header><h1>Two Shadows</h1><a href="/two-shadows/">How it was made</a></header>
+<div class="lands"><button class="land" data-to="k">Japan<i aria-hidden="true">影</i></button><button class="land" data-to="c">India<i aria-hidden="true">छाया</i></button></div>
+<p id="oops" role="alert" hidden></p>
+<main>
+<div class="look"><div id="stage" class="dim"><canvas id="big" width="9" height="16" role="img" aria-label="Preview of the film"></canvas><div id="note" role="status" hidden><b></b><span><i></i></span></div></div><div id="thumbs"></div></div>
+<div class="form" style="display:grid;gap:22px">
+<div><div class="who"><div><p id="who">…</p><span id="whoNo"></span></div><div class="chips"><button class="chip" id="newWho">New character</button><button class="chip" id="allWho">See 12</button></div></div><div class="chips" id="founders" style="margin-top:12px"></div></div>
+<section><h2>Worlds, one per chapter<button class="chip" id="newPlaces">4 new</button></h2><div class="places" id="places"></div></section>
+<section><h2>Colours and light</h2><div class="chips" id="pal"></div><p class="sub">Light</p><div class="chips" id="light"></div></section>
+<section><h2>Song<span><button class="chip" id="newSong">New song</button> <button class="chip" id="listen">Listen</button></span></h2><p id="line" style="margin:0 0 12px"></p><div class="chips" id="tempo"></div><div class="two" id="india" style="margin-top:12px" hidden><label>Raag<select id="raag"></select></label><label>Taal<select id="taal"></select></label></div></section>
+<section><h2>Your film<span id="guess" style="font-weight:400"></span></h2><div class="chips" id="shape"></div><p class="sub">Length</p><div class="chips" id="len"></div><p class="sub">Sharpness</p><div class="chips" id="qual"></div><p class="sub">Words on screen</p><div class="chips" id="text"></div></section>
+<section style="display:grid;gap:12px;justify-items:start"><button class="chip" id="link">Copy link to this film</button><p class="tip">Everything is drawn and composed on your own device. Nothing is uploaded. Keep this page open while a film is being drawn.</p></section>
+</div>
+</main>
+<section id="mineFilms" style="margin-top:28px" hidden><h2>Your films</h2><p class="tip">The last six stay on this device. Save the ones you want to keep.</p><div id="films"></div></section>
+</div>
+<footer><div class="wrap"><div id="prog"><p id="said" role="status"></p><div id="bar"></div></div><button class="main" id="surprise">Surprise me</button><button class="main" id="make">Make film</button></div></footer>
+<dialog id="wall" aria-labelledby="wallT"><div class="head"><h2 id="wallT"></h2><button class="chip" id="more">More</button><button class="chip" id="mine">My stars</button><button class="chip" id="close" style="margin-left:auto">Close</button></div><div id="grid"></div></dialog>
+<script type="module" src="studio.js?v=1"></script>
+</body>
+</html>
